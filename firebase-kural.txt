@@ -1,0 +1,6 @@
+"skyteam": {
+  "$kod": {
+    ".read": "auth != null && $kod.length == 12",
+    ".write": "auth != null && $kod.length == 12"
+  }
+}

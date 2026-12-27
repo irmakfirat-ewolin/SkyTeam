@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kokpit">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Kokpit</title>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+:root{--bg:#0c1216;--pan:#18232a;--pan2:#22313a;--line:#33464f;--tx:#e9f0f0;--mut:#9db0b6;--P:#3b86f7;--Pd:#17386b;--C:#f58a34;--Cd:#6b3714;--go:#58d68d;--no:#ff6b5e;--am:#ffc24b;--num:"DIN Alternate","Avenir Next Condensed","Bahnschrift","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"Avenir Next",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;padding-top:env(safe-area-inset-top);touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.btn{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:600;min-height:44px}
+.btn.go{background:var(--go);border-color:var(--go);color:#08210f}
+.btn.P{background:var(--P);border-color:var(--P);color:#fff}.btn.C{background:var(--C);border-color:var(--C);color:#231000}
+.w{width:100%}.row{display:flex;gap:8px;align-items:center}.row>.btn{flex:1}.mut{color:var(--mut)}
+/* ana ekran */
+.home{padding:18px 16px 28px;display:flex;flex-direction:column;gap:16px}
+.home h1{font:700 44px/1 var(--num);margin:0;letter-spacing:-.01em}
+.home .top{display:flex;justify-content:space-between;align-items:flex-start}
+.sky{height:120px;border-radius:16px;overflow:hidden}
+.sky svg{width:100%;height:100%;display:block}
+.seg{display:flex;background:var(--pan);border-radius:12px;padding:3px}.seg button{flex:1;padding:9px 6px;border-radius:9px;color:var(--mut);font-weight:600;min-height:40px}
+.seg button.on{background:var(--pan2);color:var(--tx)}
+.lv{font-weight:700;margin:6px 0 8px;display:flex;gap:8px;align-items:center}.lv i{width:26px;height:10px;border-radius:3px}
+.sc{display:flex;width:100%;align-items:center;gap:12px;padding:10px 12px;background:var(--pan);border-radius:12px;margin-bottom:6px;text-align:left;min-height:52px}
+.sc b{font:700 21px/1 var(--num);width:44px}.sc span{flex:1}.sc .ic{flex:none;font-size:15px;letter-spacing:2px}.sc .ok{flex:none;width:20px;color:var(--go);font-weight:800}
+.foot{text-align:center;color:var(--mut);font-size:13px}
+/* oyun */
+.bar{display:flex;align-items:center;gap:8px;padding:6px 10px}.bar b{font:700 20px/1 var(--num)}.bar .sp{flex:1}
+.bar button{min-width:40px;height:36px;border-radius:9px;background:var(--pan);font-size:17px}
+.track{display:flex;gap:3px;padding:0 8px}
+.cell{flex:1;min-width:0;height:58px;border-radius:8px;background:#10273d;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 15px/1.05 var(--num)}
+.cell.past{opacity:.25}.cell.now{outline:2px solid var(--am);background:#173a5b}.cell small{position:absolute;left:4px;top:2px;font-size:11px;color:var(--mut);font-weight:600}
+.cell .pl{color:#fff}.cell.hot .pl{color:var(--no)}.cell .cb{font-size:11px;color:var(--am);height:12px}.cell svg{width:36px;height:12px}
+.alt{display:flex;gap:3px;padding:4px 8px 6px}.alt div{flex:1;text-align:center;font:700 12px/18px var(--num);border-radius:5px;background:var(--Pd);color:#bcd6ff}.alt .C{background:var(--Cd);color:#ffd6b3}.alt .past{opacity:.25}.alt .now{outline:2px solid var(--am)}
+.cp{margin:0 8px;background:var(--pan);border-radius:14px;padding:8px;display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.col{display:flex;flex-direction:column;gap:5px;justify-content:space-between}
+.mid{display:flex;flex-direction:column;gap:7px;min-width:0}
+.slot{width:46px;height:46px;border-radius:10px;position:relative;font:700 17px/1 var(--num);display:grid;place-items:center;border:2px solid transparent;flex:none}
+.slot.P{background:var(--Pd);color:#a9caff}.slot.C{background:var(--Cd);color:#ffc797}.slot.B{background:linear-gradient(115deg,var(--Pd) 50%,var(--Cd) 50%);color:#fff}
+.slot svg{width:26px;height:26px}.slot.must::after{content:"!";position:absolute;right:-3px;top:-6px;background:var(--am);color:#1b1200;border-radius:50%;width:15px;height:15px;font-size:11px;display:grid;place-items:center}
+.slot.can{border-color:var(--go);box-shadow:0 0 0 2px rgba(88,214,141,.3)}.slot.tgt{border-color:#fff}.slot.last .die{outline:2px solid var(--am)}
+.lampw{display:flex;flex-direction:column;align-items:center;gap:3px}.lamp{width:34px;height:5px;border-radius:3px;background:#3a474d}.lamp.on{background:var(--go);box-shadow:0 0 8px var(--go)}
+.die{width:100%;height:100%;border-radius:8px;display:grid;place-items:center;font:700 25px/1 var(--num);background:#fff;color:#111}
+.die.P{background:var(--P);color:#fff}.die.C{background:var(--C);color:#231000}.die.traffic{background:#050708;color:#fff;border:1px solid #66767d}.die.tile{background:#d9f3c4;color:#13300a}.die.gh{opacity:.72}
+.hz{display:flex;justify-content:space-between;align-items:center}.hz>svg{width:128px;height:128px;flex:none}
+#disc{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tape{display:flex;border-radius:8px;overflow:hidden;font:700 14px/24px var(--num);text-align:center}
+.tape span{flex:1;position:relative}.z0{background:#2a373e;color:#b8c7cc}.z1{background:#1f6b43;color:#d9ffe8}.z2{background:#8a5a10;color:#fff0cf}.tape .mk{background:#fff!important;color:#111!important}
+.tcap{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:2px}
+.eng{display:flex;align-items:center;justify-content:space-between}.eng .sum{text-align:center;font:700 22px/1 var(--num)}.eng .sum small{display:block;font:500 12px/1.3 -apple-system,system-ui,sans-serif;color:var(--mut)}
+.brk{display:flex;justify-content:space-between;align-items:center;gap:4px}.brk .t{font-size:12px;color:var(--mut);line-height:1.25;min-width:52px}.brk .t b{display:block;color:var(--tx);font:700 18px/1.1 var(--num)}
+.ice{display:grid;grid-template-columns:repeat(4,46px);gap:4px;justify-content:space-between}
+.cup{font-size:15px;letter-spacing:-1px}
+.mod{margin:6px 8px 0;background:var(--pan);border-radius:12px;padding:7px 8px;display:flex;align-items:center;gap:10px}
+.fb{flex:1;height:16px;border-radius:8px;background:#2a373e;overflow:hidden}.fb i{display:block;height:100%;transition:width .5s}
+.mod b.n{font:700 22px/1 var(--num);min-width:26px;text-align:right}
+.tiles{flex:1;display:flex;justify-content:space-between;gap:3px}.tiles div{flex:1;max-width:36px;height:40px;border-radius:7px;background:#d9f3c4;color:#13300a;font:700 20px/40px var(--num);text-align:center}.tiles .no{background:#2a373e;color:var(--go)}
+.pad{flex:1;min-height:8px}
+.dock{position:sticky;bottom:0;background:#101a20;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));margin-top:8px;z-index:3}
+.dock.P{border-top:3px solid var(--P)}.dock.C{border-top:3px solid var(--C)}
+.tick{font-size:13px;color:var(--mut);min-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{font-weight:700;display:flex;justify-content:space-between;gap:8px;margin:2px 0 7px;min-height:21px}.who.P span:first-child{color:#8ab8ff}.who.C span:first-child{color:#ffb27a}
+.hand{display:flex;gap:9px;align-items:center;min-height:56px}.hand .d{width:54px;height:54px;border-radius:11px;border:3px solid transparent;padding:0}.hand .d .die{font-size:30px;border-radius:8px}
+.hand .d.on{border-color:#fff}.hand .d.used{opacity:.16}
+.pm{width:44px;height:44px;border-radius:50%;background:var(--pan2);font:700 22px/1 var(--num)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);border-radius:10px;padding:0 11px;min-height:40px;font-size:14px;font-weight:600;background:var(--pan)}.chip.ps{border-style:dashed;color:var(--mut);display:flex;align-items:center;min-height:30px;font-weight:500;font-size:13px}
+.tm{height:7px;border-radius:4px;background:#2a373e;margin-bottom:6px;overflow:hidden}.tm i{display:block;height:100%;background:var(--am)}
+.chk{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:4px 0 10px;font-size:14px}.chk b{font-family:var(--num);font-size:16px}.g{color:var(--go)}.r{color:var(--no)}
+.ov{position:fixed;inset:0;background:rgba(4,8,10,.74);z-index:9;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#142027;width:100%;max-width:480px;max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet h2{font:700 27px/1.1 var(--num);margin:0 0 10px}.sheet h3{margin:16px 0 4px;font-size:16px}.sheet p{margin:4px 0 8px}
+.ab{display:block;width:100%;text-align:left;background:var(--pan2);border:2px solid transparent;border-radius:12px;padding:10px 12px;margin-bottom:7px}.ab.on{border-color:var(--go)}.ab b{display:block}.ab span{font-size:14px;color:var(--mut)}
+.lg{font-size:14px;margin:0;padding:0;list-style:none}.lg li{padding:4px 0;border-bottom:1px solid #22313a}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:350px){.slot{width:42px;height:42px}.cp{grid-template-columns:44px 1fr 44px;gap:5px}.hz>svg{width:104px;height:104px}.ice{grid-template-columns:repeat(4,42px)}.hand .d{width:46px;height:46px}}
+.cu{display:inline-block;width:10px;height:10px;border-radius:2.5px;background:#000;border:1.5px solid var(--am);vertical-align:-1px;margin-right:2px}
+.code{font:700 24px/1.2 var(--num);letter-spacing:.04em;user-select:all;-webkit-user-select:all}.inp{width:100%;font:600 18px/1 var(--num);padding:13px;border-radius:12px;border:1px solid var(--line);background:#0c1216;color:var(--tx)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const VERSION='v0.2';
+/* ===== ENGINE: saf oyun mantığı. Durum = düz JSON (Firebase'e hazır) ===== */
+// Hücre: [uçak, trafik zarı, viraj] — alttan (başlangıç) üste (havalimanı). Viraj: 5 işaret, o=izinli x=yasak
+const T=s=>s.split(' ').reverse().map(c=>{const m=c.match(/^(\d)(?:d(\d))?(?:([ox]{5}))?$/);return{p:+m[1],d:+(m[2]||0),c:m[3]||''}});
+const SC=[
+{id:'YUL1',code:'YUL',name:'Montréal-Trudeau',lv:0,mods:[],ab:0,tr:T('2 3 1 2 1 0 0')},
+{id:'LHR1',code:'LHR',name:'Heathrow',lv:0,mods:[],ab:0,tr:T('2 2d1 2 1d1 1 0d1')},
+{id:'HND1',code:'HND',name:'Haneda',lv:0,mods:[],ab:0,tr:T('1 2 0oooxx 1ooxxx 2 1xooxx 1 0d2')},
+{id:'OSL1',code:'OSL',name:'Gardermoen',lv:0,mods:['fuel'],ab:0,tr:T('0 1 1 1 0d1 1 0 0d2')},
+{id:'ATL1',code:'ATL',name:'Hartsfield-Jackson',lv:0,mods:['intern'],ab:0,tr:T('2 1 2d1 1d1 0 0d1 0 0d4')},
+{id:'PRG1',code:'PRG',name:'Václav Havel',lv:0,mods:['fuel'],ab:2,tr:T('1 1 1d1 0 1xxxoo 1d1 0xooxx 0d1')},
+{id:'LHR2',code:'LHR',name:'Heathrow',lv:1,mods:['intern'],ab:0,tr:T('2 1d1 2d1 1d1 1 1d2')},
+{id:'TGU2',code:'TGU',name:'Toncontín',lv:1,mods:['fuel'],ab:2,tr:T('1 1ooxxx 1xooxx 1ooxxx 0d3')},
+{id:'GIG2',code:'GIG',name:'Galeão',lv:1,mods:['wind'],ab:1,tr:T('1 3 2d1 1d1 2 0 0d2')},
+{id:'KEF2',code:'KEF',name:'Keflavík',lv:1,mods:['ice'],ab:1,tr:T('0 1d1 1 1d1 0 0d2')},
+{id:'PRG2',code:'PRG',name:'Václav Havel',lv:1,mods:['leak'],ab:2,tr:T('3 2 3d1 0 3d1 1 0 0')},
+{id:'KUL2',code:'KUL',name:'Kuala Lumpur',lv:1,mods:['fuel'],ab:1,tr:T('1 1xxxoo 1 0xxxoo 1d1xxoox 1 0xxxoo 0d2')},
+{id:'ATL2',code:'ATL',name:'Hartsfield-Jackson',lv:1,mods:['leak'],ab:1,tr:T('1 3xxxoo 1 2d1 2d2 0xooox 1d1 0d1')},
+{id:'PBH3',code:'PBH',name:'Paro',lv:2,mods:['fuel','time'],ab:2,tr:T('1 1xxxoo 1d1oooxx 1ooxxx 1 0d3')},
+{id:'HND3',code:'HND',name:'Haneda',lv:2,mods:['fuel','intern'],ab:1,tr:T('1 1ooxxx 2d1 1d1xooxx 1d1ooxxx 1 0xooxx 1d3')},
+{id:'GIG3',code:'GIG',name:'Galeão',lv:2,mods:['wind','leak'],ab:2,tr:T('2 1 1d1 2 2d1 1 0d3')},
+{id:'OSL3',code:'OSL',name:'Gardermoen',lv:2,mods:['leak','ice'],ab:2,tr:T('0 0d1 1 0d1 0 1d1 0 1d3')},
+{id:'TGU3',code:'TGU',name:'Toncontín',lv:2,mods:['fuel','wind'],ab:2,tr:T('2 1ooxxx 1d2xooxx 1ooxxx 0d3')},
+{id:'KEF4',code:'KEF',name:'Keflavík',lv:3,mods:['wind','ice'],ab:2,tr:T('0 1xooox 1xxooo 2d1 0oooxx 0d2')},
+{id:'KUL4',code:'KUL',name:'Kuala Lumpur',lv:3,mods:['fuel','time'],ab:2,tr:T('1 1xxxoo 1d1xxoox 1xooxx 0oxxxx 1d1 0xxoox 0d3')},
+{id:'PBH4',code:'PBH',name:'Paro',lv:3,mods:['fuel','time'],ab:2,tr:T('1 1d1xxxxo 1d1ooxxx 1d1ooxxx 0 1d3')},
+];
+const ABIL=['flex','swap','fore','team','calm','prec'];
+const WIND=[3,3,2,2,1,0,-1,-2,-2,-3,-3,-3,-2,-2,-1,0,1,2,2,3];
+const TRAFFIC=[2,3,5,4,3,4];
+const FLAP=[[1,2],[2,3],[4,5],[5,6]],GEAR=[[1,2],[3,4],[5,6]];
+const LAST=6; // 7. tur = iniş
+const E={
+ rnd:n=>Math.floor(Math.random()*n),
+ has:(s,m)=>SC[s.sc].mods.includes(m),
+ other:w=>w==='P'?'C':'P',
+ starter:s=>s.round%2?'C':'P',
+ rrOnTrack(s){let n=0;for(const a of E.rrAlts(s))if(a>s.round)n++;return n},
+ rrAlts:s=>SC[s.sc].lv<2?[0,4]:[0],
+ blue:s=>4.5+s.gear[0]+s.gear[1]+s.gear[2],
+ orange:s=>8.5+s.flaps,
+ brake:s=>E.has(s,'ice')?1.5+s.brakes:[1.5,2.5,4.5,6.5][s.brakes],
+ final:s=>s.round===LAST,
+ airport:s=>s.planes.length-1,
+ slots(s){
+  const a=['axP','axC','enP','enC','raP','raC1','raC2','g0','g1','g2','f0','f1','f2','f3','c0','c1','c2'];
+  if(E.has(s,'ice'))for(let i=0;i<4;i++)a.push('t'+i,'u'+i);else a.push('b0','b1','b2');
+  if(E.has(s,'fuel'))a.push('ke');
+  if(E.has(s,'intern'))a.push('inP','inC');
+  return a},
+ create(sc,ab,mode){
+  const S=SC[sc];
+  const s={v:1,sc,ab:ab||[],mode:mode||'duo',round:0,pos:0,planes:S.tr.map(c=>c.p),axis:0,wind:0,gear:[0,0,0],flaps:0,brakes:0,coffee:0,rr:0,fuel:20,intern:[],
+   dice:{P:[],C:[]},slots:{},turn:'P',phase:'brief',pend:null,used:{},gone:{},speed:null,res:null,log:[],seq:0,tEnd:0};
+  if(S.mods.includes('intern')){const t=[1,2,3,4,5,6];for(let i=5;i>0;i--){const j=E.rnd(i+1);[t[i],t[j]]=[t[j],t[i]]}s.intern=t}
+  E.begin(s);return s},
+ log(s,k,a){if(!s.sim){s.log.push([k,a||{}]);if(s.log.length>120)s.log.shift()}},
+ begin(s){
+  s.slots={};s.used={};s.pend=null;s.speed=null;s.dice={P:[],C:[]};s.phase='brief';s.turn=E.starter(s);
+  E.log(s,'round',{n:s.round+1});
+  if(E.rrAlts(s).includes(s.round)){s.rr++;E.log(s,'rrGet')}
+  const d=SC[s.sc].tr[s.pos].d;
+  for(let i=0;i<d;i++){const v=TRAFFIC[E.rnd(6)];
+   if(s.planes.reduce((a,b)=>a+b,0)>=12){E.log(s,'noPlane',{v});continue}
+   s.planes[Math.min(s.pos+v-1,E.airport(s))]++;E.log(s,'traffic',{v})}},
+ lose(s,why,x){s.phase='over';s.pend=null;s.res={win:false,why,x:x||{}};E.log(s,'lose',{why})},
+ cap(s,w,v,id,kind){ // yerleştirilebilir mi
+  if(s.slots[id])return false;
+  const any=kind==='traffic',bl=any||w==='P',or=any||w==='C',k=id[0],n=+id[id.length-1];
+  if(id==='axP'||id==='enP'||id==='raP')return bl;
+  if(id==='axC'||id==='enC'||id==='raC1'||id==='raC2')return or;
+  if(k==='g')return bl&&GEAR[n].includes(v);
+  if(k==='f')return or&&FLAP[n].includes(v)&&n<=s.flaps;
+  if(k==='b')return bl&&v===(n+1)*2&&n<=s.brakes;
+  if(k==='t')return bl&&n===s.brakes&&v===n+2;
+  if(k==='u')return n===s.brakes&&v===n+2;
+  if(k==='c')return kind!=='tile';
+  if(id==='ke')return true;
+  if(id==='inP'||id==='inC'){
+   if(kind==='tile'||!(id==='inP'?bl:or))return false;
+   const t=E.near(s,id);if(t<0||s.intern[t]===v)return false;
+   const o=s.slots[id];s.slots[id]={v};const ok=E.slots(s).some(q=>E.cap(s,w,s.intern[t],q,'tile'));if(o)s.slots[id]=o;else delete s.slots[id];return ok}
+  return false},
+ near(s,id){if(id==='inP')return s.intern.findIndex(x=>x>0);for(let i=5;i>=0;i--)if(s.intern[i]>0)return i;return -1},
+ internLeft:s=>s.intern.filter(x=>x>0).length,
+ // Oyuncunun şu an yapabileceği yerleştirmeler
+ places(s,w){
+  const out=[];
+  const push=(v0,base)=>{for(let v=1;v<=6;v++){const c=Math.abs(v-v0);if(c>(base.kind==='tile'?0:s.coffee))continue;for(const id of E.slots(s))if(E.cap(s,w,v,id,base.kind)&&!(id[0]==='c'&&c))out.push({t:'place',w,v,id,c,...base})}};
+  if(s.phase!=='place')return out;
+  if(s.pend){if(s.pend.w!==w)return out;if(s.pend.t==='tile')push(s.pend.v,{kind:'tile'});if(s.pend.t==='traffic')push(s.pend.v,{kind:'traffic'});return out}
+  if(s.turn!==w)return out;
+  const seen={};s.dice[w].forEach((d,i)=>{if(d>0&&!seen[d]){seen[d]=1;push(d,{kind:'die',i})}});return out},
+ left:(s,w)=>s.dice[w].filter(d=>d>0).length,
+ active(s){if(s.phase!=='place')return null;return s.pend?s.pend.w:s.turn},
+ canAb(s,a,w){
+  if(!s.ab.includes(a)||s.phase!=='place'||s.pend||s.turn!==w)return false;const L=E.left(s,w),O=E.left(s,E.other(w));
+  if(a==='flex')return !s.gone.flex&&L+O>0;
+  if(a==='swap')return !s.used.swap&&L>0&&O>0;
+  if(a==='fore')return !s.used.fore&&!s.used.any&&w===E.starter(s);
+  return false},
+ act(s,a){ // tek giriş noktası; true = kabul edildi
+  s.seq++;const w=a.w,o=w&&E.other(w);
+  switch(a.t){
+  case'roll':if(s.phase!=='brief')return false;for(const p of['P','C'])s.dice[p]=[0,0,0,0].map(()=>1+E.rnd(6));s.phase='place';E.log(s,'roll');if(E.has(s,'time'))s.tEnd=Date.now()+60000;return true;
+  case'place':{
+   if(s.phase!=='place'||E.active(s)!==w)return false;
+   const kind=s.pend?s.pend.t:'die';let v0;
+   if(kind==='die'){v0=s.dice[w][a.i];if(!(v0>0))return false}else if(kind==='tile'||kind==='traffic')v0=s.pend.v;else return false;
+   const c=Math.abs(a.v-v0);if(c>s.coffee||a.v<1||a.v>6||(kind==='tile'&&c)||!E.cap(s,w,a.v,a.id,kind))return false;
+   s.coffee-=c;if(kind==='die'){s.dice[w][a.i]=-1;s.used.any=1}else s.pend=null;
+   s.slots[a.id]={v:a.v,w,k:kind};E.log(s,'place',{w,v:a.v,id:a.id,k:kind,c});
+   E.effect(s,a.id,a.v,w,kind);
+   if(s.phase==='place'&&!s.pend&&kind!=='x')E.team(s);
+   E.after(s);return true}
+  case'pass':{ // hiçbir yere konamıyorsa
+   if(s.phase!=='place'||E.active(s)!==w||E.places(s,w).length)return false;
+   if(s.pend){if(s.pend.t!=='tile'&&s.pend.t!=='traffic')return false;s.pend=null}
+   else{const i=s.dice[w].findIndex(d=>d>0);if(i<0)return false;s.dice[w][i]=-1;s.used.any=1}
+   E.log(s,'pass',{w});E.after(s);return true}
+  case'reroll':
+   if(s.phase!=='place'||s.pend||s.turn!==w||s.rr<1)return false;
+   s.rr--;E.log(s,'reroll',{w});E.redo(s,w,a.dice);if(E.left(s,o))s.pend={t:'reroll',w:o};return true;
+  case'flex':
+   if(!E.canAb(s,'flex',w))return false;s.gone.flex=1;E.log(s,'flex',{w});E.flip(s,w,a.dice);if(E.left(s,o))s.pend={t:'flex',w:o};return true;
+  case'swap':
+   if(!E.canAb(s,'swap',w)||!(s.dice[w][a.dice[0]]>0))return false;s.used.swap=1;s.pend={t:'swap',w:o,i:a.dice[0],v:s.dice[w][a.dice[0]]};return true;
+  case'fore':
+   if(!E.canAb(s,'fore',w))return false;s.used.fore=1;E.log(s,'fore',{w});E.redo(s,w,a.dice.slice(0,1));return true;
+  case'answer':{ // karşı oyuncunun cevabı
+   const p=s.pend;if(!p||p.w!==w)return false;
+   if(p.t==='reroll')E.redo(s,w,a.dice);
+   else if(p.t==='flex')E.flip(s,w,a.dice);
+   else if(p.t==='swap'){const i=a.dice[0];if(!(s.dice[w][i]>0))return false;E.log(s,'swap',{a:p.v,b:s.dice[w][i],w:o});s.dice[o][p.i]=s.dice[w][i];s.dice[w][i]=p.v}
+   else return false;
+   s.pend=null;return true}
+  case'timeout':if(s.phase!=='place'||!E.has(s,'time'))return false;s.pend=null;E.log(s,'timeout');E.end(s);return true;
+  case'next':if(s.phase!=='roundEnd')return false;s.round++;E.begin(s);return true;
+  }return false},
+ redo(s,w,ix){(ix||[]).forEach(i=>{if(s.dice[w][i]>0)s.dice[w][i]=1+E.rnd(6)})},
+ flip(s,w,ix){const i=(ix||[])[0];if(s.dice[w][i]>0)s.dice[w][i]=7-s.dice[w][i]},
+ team(s){
+  if(!s.ab.includes('team')||s.used.team)return;const q=k=>Object.keys(s.slots).some(i=>i[0]===k&&s.slots[i].k==='die');
+  if(q('g')&&q('f')){s.used.team=1;const v=TRAFFIC[E.rnd(6)];E.log(s,'team',{v});s.pend={t:'traffic',w:'C',v}}},
+ after(s){
+  if(s.phase!=='place'||s.pend)return;
+  const o=E.other(s.turn);if(E.left(s,o))s.turn=o;else if(!E.left(s,s.turn))E.end(s)},
+ burn(s,n){s.fuel-=n;E.log(s,'burn',{n,f:Math.max(s.fuel,0)});if(s.fuel<0)E.lose(s,'fuel')},
+ effect(s,id,v,w){
+  const k=id[0],n=+id[id.length-1],S=s.slots;
+  if(id==='axP'||id==='axC'){if(!S.axP||!S.axC)return;
+   const d=S.axC.v-S.axP.v;s.axis+=d;E.log(s,'axis',{d,a:s.axis});
+   if(Math.abs(s.axis)>=3)return E.lose(s,'spin');
+   if(E.has(s,'wind')){s.wind=(s.wind+s.axis+20)%20;E.log(s,'wind',{v:WIND[s.wind]})}
+   if(!d&&s.ab.includes('calm')&&s.coffee<3){s.coffee++;E.log(s,'calm')}
+   return}
+  if(id==='enP'||id==='enC'){if(!S.enP||!S.enC)return;
+   const a=S.enP.v,b=S.enC.v;s.speed=a+b+(E.has(s,'wind')?WIND[s.wind]:0);
+   if(a===b&&s.ab.includes('prec')&&3-s.rr-E.rrOnTrack(s)>0){s.rr++;E.log(s,'prec')}
+   if(E.has(s,'leak')){E.burn(s,Math.abs(a-b)+1);if(s.phase==='over')return}
+   if(E.final(s)){E.log(s,'speedF',{v:s.speed});if(!E.has(s,'ice')&&s.speed>E.brake(s))E.lose(s,'brake',{v:s.speed});return}
+   const m=s.speed<E.blue(s)?0:s.speed<E.orange(s)?1:2;E.log(s,'speed',{v:s.speed,m});
+   for(let i=0;i<m;i++){
+    if(s.pos===E.airport(s))return E.lose(s,'over');
+    if(s.planes[s.pos]>0)return E.lose(s,'crash');
+    const c=SC[s.sc].tr[s.pos].c;if(c&&c[s.axis+2]!=='o')return E.lose(s,'curve');
+    s.pos++}
+   return}
+  if(k==='r'){const t=s.pos+v-1;if(t<s.planes.length&&s.planes[t]>0){s.planes[t]--;E.log(s,'radio',{v})}else E.log(s,'radio0',{v});return}
+  if(k==='g'){if(!s.gear[n]){s.gear[n]=1;E.log(s,'gear')}return}
+  if(k==='f'){if(n===s.flaps){s.flaps++;E.log(s,'flap')}return}
+  if(k==='b'){if(n===s.brakes){s.brakes++;E.log(s,'brk')}return}
+  if(k==='t'||k==='u'){if(S['t'+n]&&S['u'+n]){s.brakes++;E.log(s,'brk')}return}
+  if(k==='c'){if(s.coffee<3){s.coffee++;E.log(s,'cof')}return}
+  if(id==='ke')return E.burn(s,v);
+  if(k==='i'){const t=E.near(s,id),x=s.intern[t];s.intern[t]=0;s.pend={t:'tile',w,v:x};E.log(s,'intern',{v:x})}},
+ missing(s){const m=[];
+  if(s.planes.some(x=>x>0))m.push('planes');
+  if(s.gear.includes(0))m.push('gear');if(s.flaps<4)m.push('flaps');
+  if(s.axis!==0)m.push('axis');
+  if(E.has(s,'ice')&&s.brakes<4)m.push('ice');
+  if(E.internLeft(s))m.push('intern');return m},
+ end(s){
+  const S=s.slots;s.pend=null;
+  if(!S.axP||!S.axC||!S.enP||!S.enC)return E.lose(s,'must');
+  if(E.has(s,'fuel')&&!S.ke){E.burn(s,6);if(s.phase==='over')return}
+  if(E.final(s)){const m=E.missing(s);if(s.speed>E.brake(s))m.push('brake');
+   if(m.length)return E.lose(s,'land',{m});
+   s.phase='over';s.res={win:true};E.log(s,'win');return}
+  if(s.round+1===LAST&&s.pos!==E.airport(s))return E.lose(s,'short');
+  s.phase='roundEnd'},
+};
+/* ===== BOT: yalnızca kendi zarlarını ve açık bilgiyi kullanır ===== */
+let VW=[0,[2.425,0.379,-0.564,-0.515,-0.338,-0.147,-0.152,-0.103,0.241,-0.451,0.413,0.117,0.27,-0.028,-0.133,-0.017,0.291,0.291,-0.793,0.12,-0.478,0.434,-0.068,-0.083,-0.693,0,-0.222,0.005],[2.865,0.339,-0.667,-0.492,-0.304,-0.14,-0.242,-0.133,0.134,-0.414,0.225,-0.138,0.093,-0.012,0.065,-0.165,0.295,0.27,-0.875,-0.088,-0.552,0.593,-0.327,-0.101,-0.832,-0.033,-0.15,-0.029],[2.995,0.316,-0.935,-0.433,-0.288,-0.053,-0.305,-0.211,0.053,-0.384,0.127,-0.35,-0.111,-0.045,-0.068,-0.185,0.277,0.229,-0.931,-0.47,-0.472,0.426,-0.18,-0.122,-1.044,0,-0.173,-0.024],[2.338,0.396,-1.311,-0.341,-0.12,-0.061,-0.379,-0.344,0.21,-0.656,0.201,-0.5,-0.148,-0.039,0.113,-0.265,0.243,0.27,-0.997,-0.756,-0.56,0.374,-0.305,-0.147,-1.158,-0.014,-0.157,-0.024],[1.892,0.496,-2.997,-0.294,-0.072,-0.094,-0.428,-0.493,0.038,-0.772,0.065,-0.824,-0.428,0.035,-0.092,-0.515,0.254,0.301,-0.728,-1.158,-0.598,0.248,-0.249,-0.151,-1.414,0,-0.266,-0.002],[1.486,0,0,-0.459,0,0,-0.459,-0.961,-0.513,-0.619,0,-1.431,-0.557,0.545,-0.864,0,0.408,0.469,0,-1.629,-1.105,0.343,-1.383,-0.248,-3.295,-0.387,-0.467,0.161]];
+const BOT={
+ clone(s){return{...s,sim:1,log:s.log,planes:s.planes.slice(),gear:s.gear.slice(),intern:s.intern.slice(),dice:{P:s.dice.P.slice(),C:s.dice.C.slice()},slots:{...s.slots},used:{...s.used},gone:{...s.gone},pend:s.pend&&{...s.pend}}},
+ // Tur başı durum özellikleri -> öğrenilmiş kazanma şansı (geriye doğru eğitim ile bulundu)
+ feat(s,r,ax,dist){
+  const S=SC[s.sc],p=i=>s.planes[s.pos+i]||0,tot=s.planes.reduce((a,b)=>a+b,0),mv=LAST-r,k=dist-mv,mg=3-s.gear[0]-s.gear[1]-s.gear[2],mf=4-s.flaps,ice=E.has(s,'ice'),mi=ice?4-s.brakes:0,b=ice?9:s.brakes,it=E.internLeft(s);
+  const c=S.tr[s.pos].c;let cv=0;if(c){cv=9;for(let i=0;i<5;i++)if(c[i]==='o')cv=Math.min(cv,Math.abs(ax-(i-2)))}
+  let d=0;for(let i=s.pos;i<S.tr.length;i++)d+=S.tr[i].d;
+  const fu=E.has(s,'fuel')?Math.max(0,(LAST+1-r)*3-s.fuel):0,lk=E.has(s,'leak')?Math.max(0,(LAST+1-r)*2.5-s.fuel):0,wd=E.has(s,'wind')?WIND[s.wind]:0;
+  const T=tot+mg+mf+mi+it+(ice?0:Math.max(0,2-b))+d*.6,cap=2.4*(LAST+1-r),over=Math.max(0,T-cap);
+  return[1,Math.min(3,Math.max(0,-k)),Math.max(0,k),p(0),p(1),p(2),tot,mg,mf,mf*mf/4,b===0?1:0,b===1?1:0,b===2?1:0,Math.abs(ax),ax*ax/3,cv,s.coffee,s.rr,d/2,mi,mi*mi/4,it,it*it/6,Math.abs(wd),fu/3,lk/3,over,over*over/6]},
+ logit(s,r,ax,dist){const w=VW[r];if(!w)return 0;const f=BOT.feat(s,r,ax,dist);let z=0;for(let i=0;i<f.length;i++)z+=f[i]*w[i];return z},
+ val(s){ // tur sonu değeri 0..1000
+  if(s.phase==='over')return s.res.win?1000:s.res.why==='land'?24/s.res.x.m.length:0;
+  const r=s.round+1,d=E.airport(s)-s.pos;if(s.phase!=='roundEnd'||d>2*(LAST-r))return 0;
+  return 1000/(1+Math.exp(-BOT.logit(s,r,s.axis,d)))},
+ mid(s){ // tur içi hızlı değer
+  if(s.phase==='over')return s.res.win?99:s.res.why==='land'?-25-s.res.x.m.length:-40;
+  const S=s.slots,fin=E.final(s);let q=0,ax=s.axis,d=E.airport(s)-s.pos;const r=s.round+1,eD=S.enP&&S.enC;
+  if(S.axP&&!S.axC)ax+=.8*(3.5-S.axP.v);if(S.axC&&!S.axP)ax+=.8*(S.axC.v-3.5);
+  const eo=!S.enP!==!S.enC,e=eo?(S.enP||S.enC).v+3.5+(E.has(s,'wind')?WIND[s.wind]:0):0;
+  if(fin){
+   const urg=2.2;q=urg*(s.gear[0]+s.gear[1]+s.gear[2]+s.flaps)-1.6*s.planes[s.pos]-urg*E.internLeft(s)-ax*ax*1.1;
+   q+=E.has(s,'ice')?s.brakes*urg+((S['t'+s.brakes]||S['u'+s.brakes])?1:0):[0,1.5,4,5.5][s.brakes];
+   if(eo)q-=.9*(S.enP||S.enC).v;q+=.4*s.coffee;
+  }else{
+   const mv=LAST-r;let m=eD?0:eo?(e<E.blue(s)?0:e<E.orange(s)?1:2):1;const c=SC[s.sc].tr[s.pos].c;
+   if(d-(eD?0:2)>2*mv)return -30;
+   if(s.phase==='place'&&!eD){if(s.planes[s.pos]&&m)q-=1.2;if(m>d)q-=2;if(c&&m){let b=9;for(let i=0;i<5;i++)if(c[i]==='o')b=Math.min(b,Math.abs(ax-(i-2)));q-=b*b*.8}}
+   q+=BOT.logit(s,r,ax,Math.max(0,d-Math.min(m,d)));
+   if(E.has(s,'ice')&&(S['t'+s.brakes]||S['u'+s.brakes]))q+=.3;
+  }
+  if(E.has(s,'fuel')){if(!S.ke){if(s.fuel<6)q-=6;q-=.8}else q-=S.ke.v*.08}
+  if(s.phase==='place')for(const w of['P','C']){const need=(S['ax'+w]?0:1)+(S['en'+w]?0:1),L=E.left(s,w);if(need>L)q-=30;else if(need===L&&L)q-=.3*need}
+  return q},
+ pick(s,w){ // hızlı açgözlü seçim (simülasyon içi)
+  const A=E.places(s,w).filter(a=>a.c<2);let b=null,bv=-1e9;
+  for(const a of A){const t=BOT.clone(s);E.act(t,a);const v=BOT.mid(t)-a.c*.1+Math.random()*.25;if(v>bv){bv=v;b=a}}
+  return b||{t:'pass',w}},
+ roll(s){let g=0;while(s.phase==='place'&&g++<24){const w=E.active(s);
+   if(s.pend&&s.pend.t!=='tile'&&s.pend.t!=='traffic'){E.act(s,{t:'answer',w,dice:s.pend.t==='swap'?[s.dice[w].findIndex(d=>d>0)]:[]});continue}
+   let a=BOT.pick(s,w);if(!E.act(s,a)&&!E.act(s,{t:'pass',w}))break}
+  return BOT.val(s)},
+ hide(s,w){const t=BOT.clone(s),o=E.other(w);t.dice[o]=t.dice[o].map(d=>d>0?1+E.rnd(6):d);return t},
+ subsets(s,w,max){const ix=s.dice[w].map((d,i)=>d>0?i:-1).filter(i=>i>=0),r=[[]];for(let m=1;m<1<<ix.length;m++){const q=ix.filter((_,i)=>m>>i&1);if(q.length<=max)r.push(q)}return r},
+ choose(s,w,ms){
+  let C=[];
+  if(s.pend&&s.pend.w===w&&['reroll','flex','swap'].includes(s.pend.t)){
+   C=BOT.subsets(s,w,s.pend.t==='reroll'?4:1).filter(d=>s.pend.t!=='swap'||d.length===1).map(dice=>({t:'answer',w,dice}))}
+  else{
+   C=E.places(s,w).map(a=>{const t=BOT.hide(s,w);E.act(t,a);return[BOT.mid(t)-a.c*.1,a]}).sort((a,b)=>b[0]-a[0]).slice(0,16).map(x=>x[1]);
+   if(!C.length)return{t:'pass',w};
+   if(!s.pend){
+    if(s.rr)BOT.subsets(s,w,4).filter(d=>d.length>=Math.min(2,E.left(s,w))).forEach(dice=>C.push({t:'reroll',w,dice,cost:12}));
+    if(E.canAb(s,'fore',w))BOT.subsets(s,w,1).slice(1).forEach(dice=>C.push({t:'fore',w,dice,cost:0}));
+    if(E.canAb(s,'flex',w))BOT.subsets(s,w,1).slice(1).forEach(dice=>C.push({t:'flex',w,dice,cost:15}));
+   }}
+  if(C.length===1)return C[0];
+  const st=C.map(a=>({a,n:0,q:0})),t0=performance.now();let r=0;
+  let live=st;while(performance.now()-t0<(ms||350)&&r<(BOT.max||160)){for(const c of live){const t=BOT.hide(s,w);E.act(t,c.a);c.q+=BOT.roll(t);c.n++}r++;
+   if(r===4||r===10){live=live.slice().sort((a,b)=>BOT.sc(b)-BOT.sc(a)).slice(0,r===4?8:4)}}
+  live.sort((a,b)=>BOT.sc(b)-BOT.sc(a));const a={...live[0].a};delete a.cost;return a},
+ sc:c=>c.q/Math.max(1,c.n)-(c.a.cost||0)*.2,
+};
+/* ENGINE-END */
+/* ===== DİL ===== */
+const L={
+tr:{lang:'DE',sub:'İniş oyunu, bilgisayar partnerle',solo:w=>`${w} koltuğunda bilgisayar oturur. Senin zarlarını görmez, sadece masadakilere bakar.`,cloud:'Bulut kaydı',cOn:'Bağlı, uçuşların kaydediliyor.',cOff:'Bağlı değil, uçuşların bu cihazda duruyor.',cWait:'Bağlanıyor…',cCode:'Kayıt kodun',cUse:'Başka cihazda devam etmek için oradaki kodu yaz',cGo:'Bu kodu kullan',cBad:'Bu kodla kayıt bulunamadı',duo:'Tek cihaz, 2 kişi',bot:'Bilgisayarla',online:'Online',soon:'Online (sırada)',cont:'Devam et',me:'Rolün',P:'Pilot',C:'Yardımcı pilot',rules:'Kurallar',lv:['Rutin iniş','Zorlu koşullar','Usta pilotlar','Kahramanca iniş'],
+ start:'Uçuşu başlat',choose:n=>`${n} yetenek seç`,round:'Tur',land:'İniş turu',roll:'Zarları at',brief:'Stratejiyi şimdi konuşun. Zarlar atılınca zar değerleri konuşulmaz.',briefB:'Durumu incele, hazır olunca zarları at.',
+ show:w=>`${w}: zarlarımı göster`,turn:w=>`Sıra: ${w}`,think:w=>`${w} düşünüyor…`,pick:'Bir zar seç',where:'Yeşil bir alana dokun',put:'Yerleştir',no:'Bu zar hiçbir yere konamıyor',pass:'Konacak yer yok, zarı bırak',next:'Sonraki tur',
+ reroll:'Yeniden at',rrQ:'Yeniden atılacak zarları seç',flexQ:'Ters çevrilecek 1 zarı seç (1↔6, 2↔5, 3↔4)',swapQ:'Takas edeceğin 1 zarı seç',foreQ:'Yeniden atılacak 1 zarı seç',keep:'Değiştirme',ok:'Onayla',cancel:'Vazgeç',tileQ:v=>`Stajyer fişi ${v}: hemen yerleştir`,traffQ:v=>`Takım çalışması: siyah zar ${v}, yerleştir`,
+ brake:'Fren',max:v=>`en fazla ${v}`,none:'yok',speed:'Hız',stop:'0 alan',one:'1 alan',two:'2 alan',wind:'Rüzgâr',windT:'Motor toplamına eklenir',fuel:'Yakıt',leak:'Sızıntı: motor farkı + 1',menu:'Menü',log:'Uçuş kaydı',quit:'Ana ekrana dön',restart:'Baştan başla',close:'Kapat',
+ c:{planes:'Rotadaki uçaklar',gear:'İniş takımı',flaps:'Flaplar',axis:'Yatay denge',brake:'Fren gücü',ice:'Buz freni',intern:'Stajyer fişi',fuel:'Yakıt'},
+ win:'İndiniz!',winT:'Yolcular alkışlıyor. Uçuş defterine işlendi.',lose:'İniş başarısız',again:'Tekrar dene',
+ why:{spin:'Uçak yana devrildi: denge göstergesi ✕ işaretine ulaştı.',crash:'Çarpışma: bulunduğunuz alanda hâlâ uçak varken ilerlediniz.',over:'Havalimanını geçtiniz: hız fazlaydı.',curve:'Viraj hatası: ilerlerken yatış açısı izin verilen işarette değildi.',must:'Zorunlu alan boş kaldı: iki dümen ve iki motor her tur dolmalı.',fuel:'Yakıt bitti.',short:'İniş turuna gelindi ama havalimanına varamadınız.',brake:'Hız frenlerin gücünü aştı.',land:'İniş koşulları tamamlanmadı:'},
+ ab:{flex:['Esneklik','Oyunda 1 kez: ikiniz de 1 zarınızı karşı yüzüne çevirebilirsiniz.'],swap:['Yardımseverlik','Her tur 1 kez: ikiniz de birer zar verip değerlerini takas edersiniz.'],fore:['Önsezi','Her tur ilk zardan önce: başlayan oyuncu 1 zarını yeniden atabilir.'],team:['Takım çalışması','Aynı tur iniş takımına ve flaplara zar konursa siyah zar atılır; yardımcı pilot onu boş bir alana koyar.'],calm:['Sakin el','Dümende iki zar eşitse 1 kahve kazanırsınız.'],prec:['Hassasiyet','Motorlarda iki zar eşitse 1 yeniden atma fişi kazanırsınız.']},
+ sl:{ax:'dümen',en:'motor',ra:'telsiz',g:'iniş takımı',f:'flap',b:'fren',t:'buz freni',u:'buz freni',c:'kahve',ke:'yakıt',in:'stajyer'},
+ l:{round:a=>`Tur ${a.n} başladı`,rrGet:()=>'Yeniden atma fişi alındı',traffic:a=>`Siyah zar ${a.v}: ${a.v}. alana uçak geldi`,noPlane:a=>`Siyah zar ${a.v}: uçak kalmadı`,roll:()=>'Zarlar atıldı',place:(a,w,s)=>`${w}: ${a.v} → ${s}${a.c?` (${a.c} kahve)`:''}`,pass:(a,w)=>`${w} zar bıraktı`,reroll:(a,w)=>`${w} yeniden atma fişi kullandı`,flex:()=>'Esneklik kullanıldı',swap:a=>`Takas: ${a.a} ↔ ${a.b}`,fore:()=>'Önsezi kullanıldı',timeout:()=>'Süre doldu',team:a=>`Takım çalışması: siyah zar ${a.v}`,burn:a=>`Yakıt −${a.n}, kalan ${a.f}`,axis:a=>`Yatış: ${a.a===0?'düz':Math.abs(a.a)+(a.a<0?' sola':' sağa')}`,wind:a=>`Rüzgâr ${sg(a.v)}`,calm:()=>'Sakin el: +1 kahve',prec:()=>'Hassasiyet: +1 yeniden atma',speed:a=>`Hız ${a.v}: ${a.m} alan ilerleme`,speedF:a=>`İniş hızı ${a.v}`,radio:a=>`Telsiz: ${a.v}. alandan 1 uçak çekildi`,radio0:a=>`Telsiz: ${a.v}. alanda uçak yok`,gear:()=>'İniş takımı açıldı, mavi işaret ilerledi',flap:()=>'Flap açıldı, turuncu işaret ilerledi',brk:()=>'Fren güçlendi',cof:()=>'+1 kahve',intern:a=>`Stajyer fişi alındı: ${a.v}`,lose:()=>'Uçuş kaybedildi',win:()=>'Başarılı iniş'},
+ help:[['Amaç','7 turda uçağı birlikte indirin. Son turun sonunda: rotada uçak yok, iniş takımı ve flaplar yeşil, uçak düz, hız fren gücünü aşmıyor.'],['Tur','Önce konuşun, sonra 4’er zar atın. Sırayla birer zar koyarsınız. Mavi alanlar pilotun, turuncular yardımcı pilotun, iki renkliler ikinizin.'],['Dümen (zorunlu)','İki zar arasındaki fark kadar uçak, büyük atan tarafa yatar. ✕ işaretine ulaşırsa kaybedersiniz. Yatış sonraki tura kalır.'],['Motorlar (zorunlu)','Toplam mavi işaretin altındaysa 0, arada ise 1, turuncunun üstündeyse 2 alan ilerlersiniz. Bulunduğunuz alanda uçak varken ilerlemek çarpışmadır. İniş turunda toplam fren gücüyle karşılaştırılır.'],['Telsiz','Zar kadar sayın (1 = bulunduğunuz alan) ve oradan 1 uçak çekin.'],['İniş takımı ve flaplar','İniş takımı serbest sırada, flaplar yukarıdan aşağıya açılır. Her biri hız işaretini kaydırır.'],['Frenler','Sırayla 2, 4, 6. Fren olmadan inilmez.'],['Kahve','Kahve alanına herhangi bir zar koyun: 1 kahve (en çok 3). Her kahve bir zarı ±1 değiştirir.'],['Yeniden atma','↻ olan irtifada fiş alırsınız. Kullanınca ikiniz de istediğiniz zarları bir kez yeniden atarsınız.'],['Siyah zar ⬛','Tur başında bulunduğunuz alandaki her ⬛ için atılır ve çıkan alana uçak gelir.'],['Viraj','Alanda viraj işareti varsa oradan ilerlerken yatış yeşil bir işarette olmalı.'],['⛽ Yakıt','20 yakıtla başlarsınız. Alana konan zar kadar, zar yoksa tur sonunda 6 yakıt gider. 0 olabilir, altına inerse kaybedersiniz.'],['💧 Sızıntı','Yakıt alanı kapalı. Her tur motor zarlarının farkı + 1 yakıt gider.'],['🎓 Stajyer','Kendi alanınıza en yakın fişten farklı bir zar koyup fişi alır ve hemen kullanırsınız (kahve alanı hariç). İnişten önce 6 fiş de bitmeli.'],['🌬 Rüzgâr','Dümen çözülünce rüzgâr diski mevcut yatış kadar döner. Gösterdiği sayı motor toplamına eklenir, son turda da.'],['❄️ Buz freni','Aynı tur üstteki ve alttaki alana aynı değerde zar gerekir: 2, 3, 4, 5 sırasıyla. Hepsi tamamlanmalı.'],['⏱ Gerçek zaman','Zarlar atıldıktan sonra 60 saniyeniz var. Kalan zarlar sayılmaz.']]},
+de:{lang:'TR',sub:'Landeanflug mit Computer-Partner',solo:w=>`Den Platz „${w}“ übernimmt der Computer. Er sieht deine Würfel nicht, nur das Cockpit.`,cloud:'Cloud-Speicher',cOn:'Verbunden, deine Flüge werden gespeichert.',cOff:'Nicht verbunden, deine Flüge liegen auf diesem Gerät.',cWait:'Verbinde …',cCode:'Dein Speichercode',cUse:'Auf anderem Gerät weiterspielen: dortigen Code eingeben',cGo:'Code verwenden',cBad:'Zu diesem Code gibt es keinen Spielstand',duo:'Ein Gerät, 2 Personen',bot:'Mit Computer',online:'Online',soon:'Online (folgt)',cont:'Weiterspielen',me:'Deine Rolle',P:'Pilot',C:'Co-Pilot',rules:'Regeln',lv:['Routine-Landung','Schwierige Bedingungen','Für Spitzenpiloten','Heldenhafte Landung'],
+ start:'Flug starten',choose:n=>n===1?'Wähle 1 Fähigkeit':`Wähle ${n} Fähigkeiten`,round:'Runde',land:'Landerunde',roll:'Würfeln',brief:'Besprecht jetzt eure Strategie. Nach dem Wurf wird nicht über Würfelwerte geredet.',briefB:'Schau dir die Lage an und würfle, wenn du bereit bist.',
+ show:w=>`${w}: meine Würfel zeigen`,turn:w=>`Am Zug: ${w}`,think:w=>`${w} überlegt …`,pick:'Würfel auswählen',where:'Grünes Feld antippen',put:'Platzieren',no:'Dieser Würfel passt nirgends',pass:'Kein Feld frei, Würfel abgeben',next:'Nächste Runde',
+ reroll:'Neu würfeln',rrQ:'Würfel zum Neuwerfen auswählen',flexQ:'1 Würfel zum Umdrehen wählen (1↔6, 2↔5, 3↔4)',swapQ:'1 Würfel zum Tauschen wählen',foreQ:'1 Würfel zum Neuwerfen wählen',keep:'Nichts ändern',ok:'Bestätigen',cancel:'Abbrechen',tileQ:v=>`Praktikant ${v}: sofort platzieren`,traffQ:v=>`Teamwork: schwarzer Würfel ${v}, platzieren`,
+ brake:'Bremse',max:v=>`höchstens ${v}`,none:'keine',speed:'Tempo',stop:'0 Felder',one:'1 Feld',two:'2 Felder',wind:'Wind',windT:'Zählt zur Triebwerk-Summe',fuel:'Kerosin',leak:'Leck: Triebwerk-Differenz + 1',menu:'Menü',log:'Flugprotokoll',quit:'Zum Startbildschirm',restart:'Neu starten',close:'Schließen',
+ c:{planes:'Flugzeuge im Weg',gear:'Fahrwerk',flaps:'Landeklappen',axis:'Fluglage',brake:'Bremskraft',ice:'Eisbremsen',intern:'Praktikant',fuel:'Kerosin'},
+ win:'Gelandet!',winT:'Die Passagiere applaudieren. Im Logbuch eingetragen.',lose:'Landung gescheitert',again:'Noch einmal',
+ why:{spin:'Ins Trudeln geraten: Die Fluglage hat das ✕ erreicht.',crash:'Kollision: Ihr seid vorgerückt, obwohl auf eurem Feld noch ein Flugzeug war.',over:'Über den Flughafen hinausgeflogen: zu schnell.',curve:'Kurve verfehlt: Die Fluglage stand beim Vorrücken auf keiner erlaubten Markierung.',must:'Pflichtfeld leer: Beide Ruder- und Triebwerk-Felder müssen jede Runde belegt sein.',fuel:'Das Kerosin ist aus.',short:'Landerunde erreicht, aber der Flughafen ist noch zu weit weg.',brake:'Das Tempo war höher als eure Bremskraft.',land:'Landebedingungen nicht erfüllt:'},
+ ab:{flex:['Flexibilität','Einmal pro Partie: Beide dürfen je 1 Würfel auf die Gegenseite drehen.'],swap:['Hilfsbereitschaft','Einmal pro Runde: Beide geben 1 Würfel und tauschen die Werte.'],fore:['Vorahnung','Jede Runde vor dem ersten Würfel: Wer beginnt, darf 1 Würfel neu werfen.'],team:['Teamwork','Liegen in einer Runde Würfel auf Fahrwerk und Landeklappen, setzt der Co-Pilot den schwarzen Würfel auf ein freies Feld.'],calm:['Ruhiges Händchen','Zwei gleiche Würfel am Ruder bringen 1 Kaffee.'],prec:['Präzision','Zwei gleiche Würfel an den Triebwerken bringen 1 Neuwurf.']},
+ sl:{ax:'Ruder',en:'Triebwerk',ra:'Funk',g:'Fahrwerk',f:'Landeklappe',b:'Bremse',t:'Eisbremse',u:'Eisbremse',c:'Kaffee',ke:'Kerosin',in:'Praktikant'},
+ l:{round:a=>`Runde ${a.n} beginnt`,rrGet:()=>'Neuwurf-Plättchen erhalten',traffic:a=>`Schwarzer Würfel ${a.v}: Flugzeug auf Feld ${a.v}`,noPlane:a=>`Schwarzer Würfel ${a.v}: kein Flugzeug übrig`,roll:()=>'Gewürfelt',place:(a,w,s)=>`${w}: ${a.v} → ${s}${a.c?` (${a.c} Kaffee)`:''}`,pass:(a,w)=>`${w} gibt einen Würfel ab`,reroll:(a,w)=>`${w} nutzt einen Neuwurf`,flex:()=>'Flexibilität genutzt',swap:a=>`Tausch: ${a.a} ↔ ${a.b}`,fore:()=>'Vorahnung genutzt',timeout:()=>'Zeit abgelaufen',team:a=>`Teamwork: schwarzer Würfel ${a.v}`,burn:a=>`Kerosin −${a.n}, noch ${a.f}`,axis:a=>`Fluglage: ${a.a===0?'waagerecht':Math.abs(a.a)+(a.a<0?' links':' rechts')}`,wind:a=>`Wind ${sg(a.v)}`,calm:()=>'Ruhiges Händchen: +1 Kaffee',prec:()=>'Präzision: +1 Neuwurf',speed:a=>`Tempo ${a.v}: ${a.m} ${a.m===1?'Feld':'Felder'} vor`,speedF:a=>`Landetempo ${a.v}`,radio:a=>`Funk: 1 Flugzeug von Feld ${a.v} entfernt`,radio0:a=>`Funk: Feld ${a.v} war leer`,gear:()=>'Fahrwerk ausgefahren, blauer Marker rückt vor',flap:()=>'Klappe ausgefahren, oranger Marker rückt vor',brk:()=>'Bremse verstärkt',cof:()=>'+1 Kaffee',intern:a=>`Praktikant genommen: ${a.v}`,lose:()=>'Flug verloren',win:()=>'Erfolgreich gelandet'},
+ help:[['Ziel','Landet das Flugzeug gemeinsam in 7 Runden. Am Ende der letzten Runde gilt: kein Flugzeug im Weg, Fahrwerk und Klappen grün, Lage waagerecht, Tempo nicht höher als die Bremskraft.'],['Runde','Erst besprechen, dann je 4 Würfel werfen. Abwechselnd je 1 Würfel setzen. Blaue Felder für den Piloten, orange für den Co-Piloten, zweifarbige für beide.'],['Ruder (Pflicht)','Das Flugzeug neigt sich um die Differenz zur Seite des höheren Würfels. Bei ✕ habt ihr verloren. Die Neigung bleibt bestehen.'],['Triebwerke (Pflicht)','Summe unter dem blauen Marker: 0 Felder, dazwischen: 1, über dem orangen: 2. Wer vorrückt, solange auf dem eigenen Feld ein Flugzeug steht, kollidiert. In der Landerunde zählt die Bremskraft.'],['Funk','Zählt den Würfelwert ab (1 = euer Feld) und entfernt dort 1 Flugzeug.'],['Fahrwerk und Klappen','Fahrwerk in beliebiger Reihenfolge, Klappen von oben nach unten. Jedes Teil verschiebt einen Tempo-Marker.'],['Bremsen','Der Reihe nach 2, 4, 6. Ohne Bremse keine Landung.'],['Kaffee','Beliebiger Würfel auf ein Kaffee-Feld: 1 Kaffee (höchstens 3). Jeder Kaffee ändert einen Würfel um ±1.'],['Neuwurf','Auf Höhen mit ↻ gibt es ein Plättchen. Beide dürfen damit beliebige eigene Würfel einmal neu werfen.'],['Schwarzer Würfel ⬛','Zu Rundenbeginn für jedes ⬛ auf eurem Feld: Auf dem gewürfelten Feld kommt ein Flugzeug dazu.'],['Kurve','Zeigt euer Feld eine Kurve, muss die Fluglage beim Vorrücken auf einer grünen Markierung stehen.'],['⛽ Kerosin','Start bei 20. Ein Würfel auf dem Feld kostet seinen Wert, ohne Würfel sind es 6 am Rundenende. 0 ist erlaubt, darunter verliert ihr.'],['💧 Leck','Das Kerosin-Feld ist gesperrt. Jede Runde kostet die Triebwerk-Differenz + 1.'],['🎓 Praktikant','Setzt einen Würfel mit anderem Wert als das nächste Plättchen, nehmt es und setzt es sofort ein (nicht auf Kaffee). Vor der Landung müssen alle 6 weg sein.'],['🌬 Wind','Nach dem Ruder dreht sich die Windscheibe um die aktuelle Neigung. Ihr Wert zählt zur Triebwerk-Summe, auch in der letzten Runde.'],['❄️ Eisbremsen','In einer Runde oben und unten derselbe Wert, der Reihe nach 2, 3, 4, 5. Alle vier sind Pflicht.'],['⏱ Echtzeit','Nach dem Wurf habt ihr 60 Sekunden. Übrige Würfel verfallen.']]}};
+const sg=v=>v>0?'+'+v:v<0?'−'+-v:'0';
+const LVC=['#8fc931','#f2a72e','#e0483c','#d8d8d8'],MI={fuel:'⛽',leak:'💧',intern:'🎓',wind:'🌬',ice:'❄️',time:'⏱'};
+const store={get(k,d){try{const v=localStorage.getItem('kokpit.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kokpit.'+k,JSON.stringify(v))}catch(e){}}};
+/* ===== BULUT: Firebase Realtime Database, yol: skyteam/<kod> ===== */
+const FB={apiKey:"AIzaSyBZUgoJIh2flCdR4lNU8q4VxeB4G-St2Y0",authDomain:"schulwegend.firebaseapp.com",databaseURL:"https://schulwegend-default-rtdb.europe-west1.firebasedatabase.app",projectId:"schulwegend",storageBucket:"schulwegend.firebasestorage.app",messagingSenderId:"662513011948",appId:"1:662513011948:web:d5f21ae65a4d7b2b2769c9"};
+const CL={on:false,st:'wait',db:null,tm:0,code:store.get('code','')||(()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12)),c=[...r].map(x=>A[x%32]).join('');store.set('code',c);return c})(),
+ ref:c=>CL.db.ref('skyteam/'+(c||CL.code)),
+ async init(){try{if(!window.firebase)throw 0;firebase.initializeApp(FB);await firebase.auth().signInAnonymously();CL.db=firebase.database();await CL.pull();CL.on=true;CL.st='on';CL.push()}catch(e){CL.st='off';console.info('Cloud off',e&&e.code||'')}if(!G)render()},
+ async pull(c){const v=(await Promise.race([CL.ref(c).once('value'),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),8000))])).val();if(!v)return false;
+  const W=store.get('wins',{}),R=v.wins||{};for(const k in R)W[k]=Math.max(W[k]||0,R[k]);store.set('wins',W);
+  if((v.at||0)>store.get('at',0)&&!G){let g=null;try{g=JSON.parse(v.save||'null')}catch(e){}store.set('save',g);store.set('at',v.at)}return true},
+ mark(){store.set('at',Date.now());clearTimeout(CL.tm);CL.tm=setTimeout(CL.push,1500)},
+ push(){if(!CL.on)return;CL.ref().set({wins:store.get('wins',{}),save:JSON.stringify(store.get('save',null)),at:store.get('at',0)}).catch(()=>{CL.on=false;CL.st='off'})}};
+let lang=store.get('lang','tr'),t=L[lang],G=null,mode='bot',me=store.get('me','P');
+let U={},sheet=null,botT=0,lastAng=0,lastSlot='';
+const $=s=>document.querySelector(s),app=$('#app');
+const I={ra:'<path d="M5 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="18" y="13" width="5" height="8" rx="2"/>',ax:'<path d="M3 17 23 9M13 13V7"/><circle cx="13" cy="13" r="3"/>',en:'<circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="2"/><path d="M13 11V4M15 13h7M13 15v7M11 13H4"/>',c:'<path d="M5 10h12v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 12h2a2.5 2.5 0 0 1 0 5h-2M9 7V4M13 7V4"/>',ke:'<path d="M5 22V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16zM16 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 3 0V9l-3-3M8 8h5"/>',in:'<rect x="6" y="7" width="14" height="16" rx="2"/><path d="M10 7V3h6v4"/><circle cx="13" cy="13" r="2.4"/><path d="M9 20c1-4 7-4 8 0"/>'};
+const svg=k=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
+const kind=id=>/^(ax|en|ra|ke|in)/.test(id)?id.slice(0,2):id[0];
+const slotName=id=>t.sl[kind(id)];
+const human=w=>G.mode==='duo'||G.me===w;
+const die=(v,c,x)=>`<span class="die ${c} ${x||''}">${v}</span>`;
+function logText(e){const[k,a]=e,f=t.l[k];return f?f(a,a.w?t[a.w]:'',a.id?slotName(a.id):''):k}
+/* ===== ANA EKRAN ===== */
+function home(){
+ const wins=store.get('wins',{}),sv=store.get('save',null);let h=`<div class="home"><div class="top"><div><h1>Kokpit</h1><div class="mut">${t.sub}</div></div><button class="btn" data-a="lang">${t.lang}</button></div>
+ <div class="sky"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123457"/><stop offset=".7" stop-color="#e58a4e"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs><rect width="400" height="120" fill="url(#sg)"/><path d="M0 92 60 70l50 18 70-30 60 28 70-20 90 26v28H0z" fill="#1d3140"/><path d="M190 120 198 88h4l8 32z" fill="#0c1216"/><path d="M200 92v4M200 100v6M200 111v7" stroke="#fff" stroke-width="1.4"/><g transform="translate(200 40) rotate(-7)" fill="#f4f7f7"><ellipse rx="6" ry="7"/><path d="M-60 -3-5 -2v6zM60 -3 5 -2v6z"/><path d="M-1.300-22h2.600l1 16h-4.600z"/><circle cx="-22" cy="5" r="4"/><circle cx="22" cy="5" r="4"/></g></svg></div>`;
+ if(sv&&sv.phase!=='over')h+=`<button class="btn go w" data-a="cont">${t.cont}: ${SC[sv.sc].code}, ${t.round} ${sv.round+1}</button>`;
+ h+=`<div><div class="mut" style="margin-bottom:6px">${t.me}</div><div class="row"><button class="btn ${me==='P'?'P':''}" data-a="me" data-v="P">${t.P}</button><button class="btn ${me==='C'?'C':''}" data-a="me" data-v="C">${t.C}</button></div><p class="mut" style="margin:8px 0 0;font-size:14px">${t.solo(t[me==='P'?'C':'P'])}</p></div>`;
+ for(let l=0;l<4;l++){h+=`<div><div class="lv"><i style="background:${LVC[l]}"></i>${t.lv[l]}</div>`;SC.forEach((s,i)=>{if(s.lv===l)h+=`<button class="sc" data-a="sc" data-v="${i}"><b>${s.code}</b><span>${s.name}</span><span class="ic">${s.mods.map(m=>MI[m]).join('')}${s.ab?'★'+s.ab:''}</span><span class="ok">${wins[s.id]?'✓':''}</span></button>`});h+='</div>'}
+ h+=`<button class="btn w" data-a="help">${t.rules}</button><button class="btn w" data-a="cloud">${t.cloud}: ${CL.on?'✓':'–'}</button><div class="foot">Kokpit ${VERSION}</div></div>`;app.innerHTML=h}
+/* ===== OYUN EKRANI ===== */
+function choices(){if(!G||!U.sel)return[];const w=E.active(G);return E.places(G,w).filter(a=>a.v===U.sel.v&&(a.kind!=='die'||G.dice[w][a.i]===G.dice[w][U.sel.i]))}
+function curve(c){if(!c)return'';return`<svg viewBox="0 0 50 16">${[...c].map((x,i)=>{const X=5+i*10,Y=[11,7,5,7,11][i];return x==='o'?`<path d="M${X-3.500} ${Y-3}h7l-3.500 6z" fill="#58d68d"/>`:`<path d="M${X-3} ${Y-3}l6 6m0-6-6 6" stroke="#ff6b5e" stroke-width="2.200"/>`}).join('')}</svg>`}
+function slotH(id,lab,cls,can){
+ const f=G.slots[id],k=kind(id),must=(k==='ax'||k==='en')&&!f&&G.phase==='place';
+ const ok=can[id],tg=U.tgt===id;
+ return`<button class="slot ${cls} ${must?'must':''} ${ok?'can':''} ${tg?'tgt':''} ${lastSlot===id&&f?'last':''}" data-a="slot" data-v="${id}" aria-label="${slotName(id)} ${typeof lab==='string'&&lab.length<5?lab:''}">${f?die(f.v,f.k==='die'?f.w:f.k):tg?die(U.sel.v,U.sel.k==='die'?E.active(G):U.sel.k,'gh'):lab}</button>`}
+function horizon(){
+ const c=SC[G.sc].tr[G.pos].c;let m='';
+ for(let i=-3;i<=3;i++){const a=i*27*Math.PI/180,x=64+53*Math.sin(a),y=64-53*Math.cos(a);
+  if(Math.abs(i)===3)m+=`<path d="M${x-4} ${y-4}l8 8m0-8-8 8" stroke="#ff6b5e" stroke-width="3"/>`;
+  else{const col=c?(c[i+2]==='o'?'#58d68d':'#ff6b5e'):i===0?'#fff':'#8fa3aa';m+=`<path transform="rotate(${i*27} 64 64)" d="M59 7h10l-5 9z" fill="${col}"/>`}}
+ return`<svg viewBox="0 0 128 128" role="img" aria-label="${t.c.axis} ${G.axis}"><circle cx="64" cy="64" r="63" fill="#0a0f12"/><clipPath id="hc"><circle cx="64" cy="64" r="44"/></clipPath><g id="disc" style="transform-origin:64px 64px;transform:rotate(${lastAng}deg)"><g clip-path="url(#hc)"><rect x="18" y="18" width="92" height="46" fill="#4aa3e0"/><rect x="18" y="64" width="92" height="46" fill="#8a5a2b"/><path d="M18 64h92" stroke="#fff" stroke-width="2"/><path d="M50 50h28M55 40h18M50 78h28M55 88h18" stroke="rgba(255,255,255,.55)" stroke-width="1.500"/></g><path d="M57 34h14l-7-12z" fill="#ffc24b"/></g>${m}<path d="M34 64h18l5 6M94 64H76l-5 6" stroke="#ffc24b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="64" r="3.500" fill="#ffc24b"/></svg>`}
+function tape(){
+ const b=E.blue(G),o=E.orange(G),fin=E.final(G),br=E.brake(G);let h='';
+ for(let i=1;i<=13;i++){const z=fin?(i<br?'z1':'z0'):i<b?'z0':i<o?'z1':'z2';if(i===1||i===13)continue;h+=`<span class="${z} ${G.speed!=null&&Math.max(2,Math.min(12,G.speed))===i?'mk':''}">${i}</span>`}
+ return`<div><div class="tape">${h}</div><div class="tcap">${fin?`<span>${t.brake}: ${br<2?t.none:t.max(Math.floor(br))}</span>`:`<span style="color:#b8c7cc">${t.stop}</span><span style="color:var(--go)">${t.one}: ${Math.ceil(b)}–${Math.min(12,Math.floor(o))}</span><span style="color:var(--am)">${o>12?'':t.two}</span>`}</div></div>`}
+function windDial(){return`<svg viewBox="0 0 60 60" width="54" height="54" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#0a0f12"/>${WIND.map((v,i)=>{const a=i*18*Math.PI/180;return`<circle cx="${30+24*Math.sin(a)}" cy="${30-24*Math.cos(a)}" r="2.600" fill="${v>0?'#ffc24b':v<0?'#58d68d':'#9db0b6'}"/>`}).join('')}<path transform="rotate(${G.wind*18} 30 30)" d="M30 11l5 15 11 7v3l-11-3-2 10 4 4H23l4-4-2-10-11 3v-3l11-7z" fill="#fff"/></svg>`}
+const lamp=on=>`<span class="lamp ${on?'on':''}"></span>`;
+function game(){
+ const S=SC[G.sc],can={};if(U.sel&&!U.mode)choices().forEach(a=>can[a.id]=a);
+ const sl=(id,lab,c)=>slotH(id,lab,c,can),A=E.airport(G),wL=(x,on)=>`<div class="lampw">${x}${lamp(on)}</div>`;
+ let h=`<div class="bar"><button data-a="menu" aria-label="${t.menu}">☰</button><b style="color:${LVC[S.lv]}">${S.code}</b><span class="mut">${S.name}</span><span class="sp"></span><span>${E.final(G)?`<b style="color:var(--am)">${t.land}</b>`:`${t.round} ${G.round+1}/7`}</span></div><div class="track">`;
+ S.tr.forEach((c,i)=>{const n=G.planes[i],r=i-G.pos+1;h+=`<div class="cell ${i<G.pos?'past':''} ${i===G.pos?'now':''} ${i===G.pos&&n?'hot':''}"><small>${r>0?r:''}</small>${curve(c.c)}<span class="pl">${n?'✈\uFE0E'+(n>1?n:''):i===A?'':'·'}</span><span class="cb">${i===A?'🛬':c.d?'<i class="cu"></i>'+(c.d>1?c.d:''):''}</span></div>`});
+ h+='</div><div class="alt">';for(let i=0;i<7;i++)h+=`<div class="${i%2?'C':'P'} ${i<G.round?'past':''} ${i===G.round?'now':''}">${i===6?'🛬':6000-i*1000}${E.rrAlts(G).includes(i)&&i>=G.round?'↻':''}</div>`;
+ h+='</div><div class="cp"><div class="col">'+sl('raP',svg('ra'),'P')+GEAR.map((g,i)=>wL(sl('g'+i,g.join('/'),'P'),G.gear[i])).join('')+'</div><div class="mid">';
+ h+=`<div class="hz">${sl('axP',svg('ax'),'P')}${horizon()}${sl('axC',svg('ax'),'C')}</div>${tape()}`;
+ const e1=G.slots.enP,e2=G.slots.enC,w=E.has(G,'wind')?WIND[G.wind]:0;
+ h+=`<div class="eng">${sl('enP',svg('en'),'P')}<div class="sum">${G.speed!=null?G.speed:e1||e2?(e1||e2).v+(w?sg(w):'')+'+?':'–'}<small>${t.speed}${w?` (${t.wind} ${sg(w)})`:''}</small></div>${sl('enC',svg('en'),'C')}</div>`;
+ if(E.has(G,'ice'))h+=`<div class="ice">${[0,1,2,3].map(i=>sl('t'+i,i+2,'P')).join('')}${[0,1,2,3].map(i=>lamp(G.brakes>i)).join('').replace(/class="lamp/g,'style="justify-self:center" class="lamp')}${[0,1,2,3].map(i=>sl('u'+i,i+2,'B')).join('')}</div>`;
+ else h+=`<div class="brk"><div class="t">${t.brake}<b>${G.brakes?'≤ '+Math.floor(E.brake(G)):'–'}</b></div>${[0,1,2].map(i=>wL(sl('b'+i,(i+1)*2,'P'),G.brakes>i)).join('')}</div>`;
+ h+=`<div class="brk"><div class="t"><span class="cup">${'☕'.repeat(G.coffee)||'☕'}</span><b>${G.coffee}/3</b></div>${[0,1,2].map(i=>sl('c'+i,svg('c'),'B')).join('')}</div>`;
+ h+='</div><div class="col">'+sl('raC1',svg('ra'),'C')+sl('raC2',svg('ra'),'C')+FLAP.map((g,i)=>wL(sl('f'+i,g.join('/'),'C'),G.flaps>i)).join('')+'</div></div>';
+ if(E.has(G,'fuel')||E.has(G,'leak')){const f=Math.max(0,G.fuel);h+=`<div class="mod">${E.has(G,'fuel')?sl('ke',svg('ke'),'B'):'<span style="font-size:22px">💧</span>'}<div style="flex:1"><div class="mut" style="font-size:13px;margin-bottom:3px">${t.fuel}${E.has(G,'leak')?` · ${t.leak}`:''}</div><div class="fb"><i style="width:${f*5}%;background:${f>11?'#58d68d':f>5?'#ffc24b':'#ff6b5e'}"></i></div></div><b class="n">${G.fuel<0?'✕':f}</b></div>`}
+ if(E.has(G,'wind'))h+=`<div class="mod">${windDial()}<div style="flex:1"><b>${t.wind} ${sg(w)}</b><div class="mut" style="font-size:13px">${t.windT}</div></div></div>`;
+ if(E.has(G,'intern'))h+=`<div class="mod">${sl('inP',svg('in'),'P')}<div class="tiles">${G.intern.map(x=>x?`<div>${x}</div>`:'<div class="no">✓</div>').join('')}</div>${sl('inC',svg('in'),'C')}</div>`;
+ h+='<div class="pad"></div>'+dock();
+ app.innerHTML=h;const ang=G.axis*27;if(ang!==lastAng){const d=$('#disc');d&&d.getBoundingClientRect();requestAnimationFrame(()=>{const x=$('#disc');if(x)x.style.transform=`rotate(${ang}deg)`});lastAng=ang}}
+function check(){
+ const P=G.planes.reduce((a,b)=>a+b,0),g=G.gear.reduce((a,b)=>a+b,0),r=(k,v,ok)=>`<span>${t.c[k]}</span><b class="${ok?'g':'r'}">${v}</b>`;
+ let h='<div class="chk">'+r('planes',P,!P)+r('gear',g+'/3',g===3)+r('flaps',G.flaps+'/4',G.flaps===4)+r('axis',G.axis===0?'0':Math.abs(G.axis)+(G.axis<0?' ←':' →'),!G.axis);
+ h+=E.has(G,'ice')?r('ice',G.brakes+'/4',G.brakes===4):r('brake',G.brakes?'≤ '+Math.floor(E.brake(G)):'–',G.brakes>=2);
+ if(E.has(G,'intern'))h+=r('intern',(6-E.internLeft(G))+'/6',!E.internLeft(G));
+ if(E.has(G,'fuel')||E.has(G,'leak'))h+=r('fuel',G.fuel<0?'✕':G.fuel,G.fuel>=0);
+ return h+'</div>'}
+const TICKS=()=>{const n=G.log.slice(-9).filter(e=>e[0]!=='roll').slice(-2).map(logText);return n.join('  ·  ')};
+function dock(){
+ const w=E.active(G);let h=`<div class="dock ${w||''}">`;
+ if(G.phase==='place'&&G.tEnd)h+='<div class="tm"><i id="tm"></i></div>';
+ h+=`<div class="tick">${TICKS()}</div>`;
+ if(G.phase==='brief')h+=`<p style="margin:4px 0 10px">${G.mode==='duo'?t.brief:t.briefB}</p><button class="btn go w" data-a="roll">${t.roll}</button>`;
+ else if(G.phase==='roundEnd')h+=check()+`<button class="btn go w" data-a="next">${t.next}</button>`;
+ else if(G.phase==='over')h+=`<button class="btn w" data-a="result">${G.res.win?t.win:t.lose}</button>`;
+ else{
+  const hu=human(w),vis=G.mode==='duo'?U.show===w:true,own=G.mode==='duo'?w:G.me;
+  const nm=t[w];
+  if(!hu){h+=`<div class="who ${w}"><span>${t.think(nm)}</span><span>↻ ${G.rr}</span></div>${hand(own,false)}`}
+  else if(!vis)h+=`<div class="who ${w}"><span>${t.turn(nm)}</span><span>↻ ${G.rr}</span></div><button class="btn ${w} w" data-a="show" style="min-height:56px">${t.show(nm)}</button>`;
+  else h+=turnUI(w,nm);
+ }
+ return h+'</div>'}
+function hand(w,act){return`<div class="hand">${G.dice[w].map((d,i)=>{const on=act&&(U.mode?U.marks.includes(i):U.sel&&U.sel.i===i);return`<button class="d ${d<0?'used':''} ${on?'on':''}" ${d<0||!act?'disabled style="opacity:'+(d<0?.16:.75)+'"':''} data-a="die" data-v="${i}">${die(d<0?'':on&&!U.mode?U.sel.v:d,w)}</button>`}).join('')}</div>`}
+function turnUI(w,nm){
+ const p=G.pend;let h='';
+ const m=U.mode;
+ if(m){const q={reroll:t.rrQ,flex:t.flexQ,swap:t.swapQ,fore:t.foreQ}[m],n=U.marks.length,ans=U.ans;
+  h+=`<div class="who ${w}"><span>${nm}: ${q}${ans&&m==='swap'?` (${t[E.other(w)]}: ${p.v})`:''}</span></div>${hand(w,true)}<div class="row" style="margin-top:9px">${ans&&m==='swap'?'':`<button class="btn" data-a="mno">${ans?t.keep:t.cancel}</button>`}<button class="btn go" data-a="mok" ${n?'':'disabled'}>${t.ok}${n&&m==='reroll'?` (${n})`:''}</button></div>`;return h}
+ const pv=p&&(p.t==='tile'||p.t==='traffic');
+ const none=!E.places(G,w).length,ch=choices(),S=U.sel;
+ const msg=pv?(p.t==='tile'?t.tileQ(p.v):t.traffQ(p.v)):!S?t.pick:!ch.length?t.no:t.where;
+ h+=`<div class="who ${w}"><span>${pv?msg:t.turn(nm)}</span><span class="mut" style="font-weight:500">${pv?'':msg}</span></div>`;
+ h+='<div class="row" style="justify-content:space-between">';
+ h+=pv?`<div class="hand"><span class="d on" style="display:block">${die(S?S.v:p.v,p.t)}</span></div>`:hand(w,true);
+ if(S&&G.coffee&&S.k!=='tile'){const c=x=>x>=1&&x<=6&&Math.abs(x-S.o)<=G.coffee;h+=`<div class="row" style="gap:6px"><button class="pm" data-a="pm" data-v="-1" ${c(S.v-1)?'':'disabled'} aria-label="−1">−</button><button class="pm" data-a="pm" data-v="1" ${c(S.v+1)?'':'disabled'} aria-label="+1">+</button></div>`}
+ h+='</div>';
+ if(none)h+=`<button class="btn w" style="margin-top:9px" data-a="pass">${t.pass}</button>`;
+ else if(U.tgt)h+=`<button class="btn go w" style="margin-top:9px" data-a="put">${t.put}: ${S.v} → ${slotName(U.tgt)}${S.v!==S.o?` (−${Math.abs(S.v-S.o)} ☕)`:''}</button>`;
+ else if(!p){const x=[];if(G.rr)x.push(`<button class="chip" data-a="ab" data-v="reroll">↻ ${t.reroll} ×${G.rr}</button>`);
+  G.ab.forEach(a=>{const act=['flex','swap','fore'].includes(a);if(!act)x.push(`<span class="chip ps">★ ${t.ab[a][0]}</span>`);else if(E.canAb(G,a,w))x.push(`<button class="chip" data-a="ab" data-v="${a}">★ ${t.ab[a][0]}</button>`)});
+  if(x.length)h+=`<div class="chips">${x.join('')}</div>`}
+ return h}
+/* ===== PENCERELER ===== */
+function sheetH(){
+ if(!sheet)return'';let b='';const k=sheet.k;
+ if(k==='pre'){const s=SC[sheet.i];b=`<h2>${s.code} ${s.name}</h2><p class="mut">${t.lv[s.lv]}</p>${s.mods.map(m=>{const x=t.help.find(h=>h[0].startsWith(MI[m]));return`<h3>${x[0]}</h3><p>${x[1]}</p>`}).join('')}`;
+  if(s.ab)b+=`<h3>${t.choose(s.ab)}</h3>`+ABIL.map(a=>`<button class="ab ${sheet.ab.includes(a)?'on':''}" data-a="pab" data-v="${a}"><b>${t.ab[a][0]}</b><span>${t.ab[a][1]}</span></button>`).join('');
+  b+=`<div class="row" style="margin-top:12px"><button class="btn" data-a="close">${t.cancel}</button><button class="btn go" data-a="start" ${sheet.ab.length===s.ab?'':'disabled'}>${t.start}</button></div>`}
+ if(k==='menu')b=`<h2>${SC[G.sc].code} ${SC[G.sc].name}</h2>${check()}${G.ab.map(a=>`<p><b>★ ${t.ab[a][0]}</b><br><span class="mut">${t.ab[a][1]}</span></p>`).join('')}<div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-a="help">${t.rules}</button><button class="btn" data-a="log">${t.log}</button><button class="btn" data-a="restart">${t.restart}</button><button class="btn" data-a="quit">${t.quit}</button><button class="btn go" data-a="close">${t.close}</button></div>`;
+ if(k==='help')b=`<h2>${t.rules}</h2>${t.help.map(x=>`<h3>${x[0]}</h3><p>${x[1]}</p>`).join('')}<button class="btn go w" data-a="close">${t.close}</button>`;
+ if(k==='cloud')b=`<h2>${t.cloud}</h2><p>${CL.on?t.cOn:CL.st==='wait'?t.cWait:t.cOff}</p><h3>${t.cCode}</h3><p class="code">${CL.code.match(/.{4}/g).join('-')}</p><h3><label for="cc">${t.cUse}</label></h3><input id="cc" class="inp" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH-JKLM">${sheet.bad?`<p class="r">${t.cBad}</p>`:''}<div class="row" style="margin-top:10px"><button class="btn" data-a="close">${t.close}</button><button class="btn go" data-a="ccgo" ${CL.on?'':'disabled'}>${t.cGo}</button></div>`;
+ if(k==='log')b=`<h2>${t.log}</h2><ul class="lg">${G.log.slice().reverse().map(e=>`<li>${logText(e)}</li>`).join('')}</ul><button class="btn go w" style="margin-top:12px" data-a="close">${t.close}</button>`;
+ if(k==='over'){const r=G.res;b=r.win?`<h2 class="g">${t.win}</h2><p>${t.winT}</p>${check()}`:`<h2 class="r">${t.lose}</h2><p>${t.why[r.why]}${r.x.m?' '+r.x.m.map(m=>t.c[m]).join(', ')+'.':''}</p>${check()}`;
+  b+=`<div class="row"><button class="btn" data-a="quit">${t.quit}</button><button class="btn go" data-a="restart">${t.again}</button></div><button class="btn w" style="margin-top:8px" data-a="close">${t.close}</button>`}
+ return`<div class="ov" data-a="bg"><div class="sheet" role="dialog" aria-modal="true">${b}</div></div>`}
+function render(){document.documentElement.lang=lang;const o=$('.sheet'),y=o?o.scrollTop:0;G?game():home();app.insertAdjacentHTML('beforeend',sheetH());const n=$('.sheet');if(n&&U.sk===(sheet&&sheet.k))n.scrollTop=y;U.sk=sheet&&sheet.k;tick()}
+function reset(show){U={show:show||null}}
+/* ===== HAMLE UYGULA (online sürümde Firebase buraya bağlanacak) ===== */
+function commit(a){
+ if(!E.act(G,a))return false;
+ if(a.t==='place')lastSlot=a.id;if(a.t==='next')lastSlot='';
+ const w=E.active(G),keep=U.show===w?w:null;reset(keep);
+ if(G.phase==='over'){if(G.res.win){const W=store.get('wins',{}),i=SC[G.sc].id;W[i]=(W[i]||0)+1;store.set('wins',W)}store.set('save',null);sheet={k:'over'}}else store.set('save',G);CL.mark();
+ prep();render();botGo();return true}
+function prep(){ // zorunlu cevaplar ve tek zarlık durumlar
+ const w=E.active(G),p=G.pend;if(!w||!human(w))return;
+ if(p){if(p.t==='tile'||p.t==='traffic')U.sel={v:p.v,o:p.v,k:p.t,i:-1};else{U.mode=p.t;U.ans=true;U.marks=[]}}}
+function botGo(){clearTimeout(botT);if(!G||G.phase!=='place')return;const w=E.active(G);if(human(w))return;const s=G;botT=setTimeout(()=>{if(G!==s||E.active(G)!==w)return;const a=BOT.choose(G,w,700);if(!commit(a))commit({t:'pass',w})},E.has(G,'time')?250:600)}
+function tick(){const e=$('#tm');if(!e||!G||!G.tEnd||G.phase!=='place')return;const r=G.tEnd-Date.now();if(r<=0){commit({t:'timeout'});return}e.style.width=r/600+'%'}
+setInterval(tick,250);
+function begin(i,ab){G=E.create(i,ab,mode);G.me=me;sheet=null;lastAng=0;lastSlot='';reset();store.set('save',G);CL.mark();window.scrollTo(0,0);render()}
+const H={
+ lang(){lang=lang==='tr'?'de':'tr';t=L[lang];store.set('lang',lang)},mode(v){mode=v;store.set('mode',v)},me(v){me=v;store.set('me',v)},
+ cont(){G=store.get('save',null);if(!G)return;lastAng=G.axis*27;lastSlot='';reset();if(G.tEnd&&G.phase==='place')G.tEnd=Date.now()+60000;prep();setTimeout(botGo,0)},
+ sc(v){sheet={k:'pre',i:+v,ab:[]}},pab(v){const n=SC[sheet.i].ab,a=sheet.ab,i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=n)a.shift();a.push(v)}},
+ start(){begin(sheet.i,sheet.ab)},restart(){begin(G.sc,G.ab)},quit(){clearTimeout(botT);G=null;sheet=null;reset()},
+ cloud(){sheet={k:'cloud'}},ccgo(){const c=($('#cc').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==12){sheet.bad=1;return}CL.pull(c).then(ok=>{if(!ok){sheet={k:'cloud',bad:1}}else{CL.code=c;store.set('code',c);CL.push();sheet=null}render()}).catch(()=>{sheet={k:'cloud',bad:1};render()});return false},
+ menu(){sheet={k:'menu'}},help(){sheet={k:'help'}},log(){sheet={k:'log'}},result(){sheet={k:'over'}},close(){sheet=null},bg(v,e,el){if(e.target!==el)return false;if(sheet.k!=='over')sheet=null},
+ roll(){commit({t:'roll'});return false},next(){commit({t:'next'});return false},show(){U.show=E.active(G)},
+ die(v){const i=+v,w=E.active(G),d=G.dice[w][i];if(U.mode){const one=U.mode!=='reroll',k=U.marks.indexOf(i);if(k>=0)U.marks.splice(k,1);else if(one)U.marks=[i];else U.marks.push(i);return}
+  if(U.sel&&U.sel.i===i)U.sel=null;else U.sel={i,v:d,o:d,k:'die'};U.tgt=null},
+ pm(v){U.sel.v+=+v;U.tgt=null},
+ slot(id){if(!U.sel||U.mode)return false;if(U.tgt===id)return H.put();const a=choices().find(a=>a.id===id);if(!a)return false;U.tgt=id},
+ put(){const a=choices().find(a=>a.id===U.tgt);if(a){if(a.kind==='die')a.i=U.sel.i;commit(a)}return false},
+ pass(){commit({t:'pass',w:E.active(G)});return false},
+ ab(v){U.mode=v;U.ans=false;U.marks=[];U.sel=null;U.tgt=null},
+ mno(){if(U.ans){commit({t:'answer',w:E.active(G),dice:[]});return false}U.mode=null},
+ mok(){commit({t:U.ans?'answer':U.mode,w:E.active(G),dice:U.marks});return false},
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const r=H[el.dataset.a](el.dataset.v,e,el);if(r!==false)render()});
+render();
+window.addEventListener('load',()=>CL.init());
+</script>
+</body>
+</html>
