@@ -118,12 +118,26 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-height:760px){.bar{padding-bottom:5px}.who{min-height:30px;margin-bottom:4px}.who svg{width:30px;height:30px}.hand{min-height:52px}.hand .d{width:52px;height:52px}.cp{padding:7px 8px 8px}.dock{padding-top:6px}.dock .btn{min-height:44px;padding:8px 14px}.eng .slot{width:46px;height:46px}.mid{gap:3px}.col{gap:2px}.col .slot{height:42px}.lamp{height:6px}}
 .cell.now .cb{position:absolute;right:4px;top:2px}.cell.now .pl{margin-bottom:16px}
 @media(max-height:700px){.dock .tick{display:none}.chips{margin-top:6px}.chip{min-height:38px}.gau>svg{width:88%;margin:0 auto}.cell{height:52px}.alt{padding:5px 8px 6px}.bar .ib{height:36px}}
+.learn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:22px;background:var(--am);box-shadow:0 5px 0 #c79300;text-align:left;font-size:14px;line-height:1.3}.learn .ow{width:66px;flex:none}.learn .ow svg{width:100%;display:block}.learn b{display:block;font-size:18px;font-weight:900;margin-bottom:2px}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.rule{background:#fff;border-radius:20px;padding:10px 11px 7px;margin:12px 0}.rule h3{margin:0 0 7px!important}.anim{width:100%;display:block;border-radius:16px;font-family:var(--num)}
+.dock.tut{box-shadow:0 -5px 0 var(--am);padding-top:8px}.tut .owl{position:absolute;left:10px;top:-34px;width:76px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}.tut .owl svg{display:block;width:100%}
+.tdots{display:flex;gap:3px;margin:0 0 6px 86px}.tdots i{flex:1;height:7px;border-radius:4px;background:#dbe6ee}.tdots i.on{background:var(--go)}
+.say{min-height:66px}.say small{display:block;margin-left:86px;color:var(--mut);font-size:13px;min-height:20px}.say p{margin:4px 0 6px;font-size:17px;line-height:1.35;font-weight:600}.say b{font-weight:900;color:var(--Pd)}
+.todo,.nudge{border-radius:14px;padding:8px 12px;font-weight:700;margin-bottom:8px;background:#fff1c4}.nudge{background:#ffdcd9;color:#9c1d1d;animation:shake .4s}
+.tg{outline:5px solid var(--am)!important;outline-offset:1px;animation:tg 1s infinite!important;z-index:3;border-radius:14px}.btn.tg{outline-offset:2px}@keyframes tg{50%{box-shadow:0 0 0 9px rgba(255,201,40,.5),0 0 24px 6px #ffc928}}
+.slot.tg,.hand .d.tg,.pm.tg{position:relative}.gau .slot.tg{position:absolute}.pm.tg{border-radius:50%}
+.fing{position:absolute;left:50%;top:-31px;font-size:30px;font-style:normal;line-height:1;transform:translateX(-50%);pointer-events:none;z-index:6;animation:fing .8s infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}@keyframes fing{50%{transform:translateX(-50%) translateY(9px)}}
+.gau .slot .fing,.colP .slot:first-child .fing{top:auto;bottom:-31px;rotate:180deg}
+.fr{padding-top:22px}
+.tsum{display:grid;grid-template-columns:26px 1fr;gap:4px 8px;margin:4px 0 12px;font-size:15px}.cfw{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:7}
+.home .learn{margin-top:-4px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const VERSION='v0.4';
+const VERSION='v0.5';
 /* ===== ENGINE: saf oyun mantığı. Durum = düz JSON (Firebase'e hazır) ===== */
 // Hücre: [uçak, trafik zarı, viraj] — alttan (başlangıç) üste (havalimanı). Viraj: 5 işaret, o=izinli x=yasak
 const T=s=>s.split(' ').reverse().map(c=>{const m=c.match(/^(\d)(?:d(\d))?(?:([ox]{5}))?$/);return{p:+m[1],d:+(m[2]||0),c:m[3]||''}});
@@ -383,7 +397,7 @@ const BOT={
 /* ENGINE-END */
 /* ===== DİL ===== */
 const L={
-tr:{lang:'DE',sub:'İniş oyunu, bilgisayar partnerle',solo:w=>`${w} koltuğunda bilgisayar oturur. Senin zarlarını görmez, sadece masadakilere bakar.`,lock:'Giriş kodu',lockGo:'Aç',lockRem:'Bu cihazda hatırla',lockBad:'Kod yanlış, tekrar dene',cloud:'Bulut kaydı',cOn:'Bağlı, uçuşların kaydediliyor.',cOff:'Bağlı değil, uçuşların bu cihazda duruyor.',cWait:'Bağlanıyor…',cCode:'Kayıt kodun',cUse:'Başka cihazda devam etmek için oradaki kodu yaz',cGo:'Bu kodu kullan',cBad:'Bu kodla kayıt bulunamadı',duo:'Tek cihaz, 2 kişi',bot:'Bilgisayarla',online:'Online',soon:'Online (sırada)',cont:'Devam et',me:'Rolün',P:'Pilot',C:'Yardımcı pilot',rules:'Kurallar',lv:['Rutin iniş','Zorlu koşullar','Usta pilotlar','Kahramanca iniş'],
+tr:{lang:'DE',sub:'İniş oyunu, bilgisayar partnerle',solo:w=>`${w} koltuğunda bilgisayar oturur. Senin zarlarını görmez, sadece masadakilere bakar.`,learn:'Yeni misin? Oyunu öğren!',learn2:'Öğrenme bölümünü tekrarla',learnS:'Kaptan Baykuş adım adım gösterir. Sonunda uçağı sen indirirsin.',rulesAn:'Her kural küçük bir filmle',lock:'Giriş kodu',lockGo:'Aç',lockRem:'Bu cihazda hatırla',lockBad:'Kod yanlış, tekrar dene',cloud:'Bulut kaydı',cOn:'Bağlı, uçuşların kaydediliyor.',cOff:'Bağlı değil, uçuşların bu cihazda duruyor.',cWait:'Bağlanıyor…',cCode:'Kayıt kodun',cUse:'Başka cihazda devam etmek için oradaki kodu yaz',cGo:'Bu kodu kullan',cBad:'Bu kodla kayıt bulunamadı',duo:'Tek cihaz, 2 kişi',bot:'Bilgisayarla',online:'Online',soon:'Online (sırada)',cont:'Devam et',me:'Rolün',P:'Pilot',C:'Yardımcı pilot',rules:'Kurallar',lv:['Rutin iniş','Zorlu koşullar','Usta pilotlar','Kahramanca iniş'],
  start:'Uçuşu başlat',choose:n=>`${n} yetenek seç`,round:'Tur',land:'İniş turu',roll:'Zarları at',brief:'Stratejiyi şimdi konuşun. Zarlar atılınca zar değerleri konuşulmaz.',briefB:'Durumu incele, hazır olunca zarları at.',
  show:w=>`${w}: zarlarımı göster`,turn:w=>`Sıra: ${w}`,think:w=>`${w} düşünüyor…`,pick:'Bir zar seç',where:'Sarı çerçeveli alana dokun',put:'Yerleştir',no:'Bu zar hiçbir yere konamıyor',pass:'Konacak yer yok, zarı bırak',next:'Sonraki tur',
  reroll:'Yeniden at',rrQ:'Yeniden atılacak zarları seç',flexQ:'Ters çevrilecek 1 zarı seç (1↔6, 2↔5, 3↔4)',swapQ:'Takas edeceğin 1 zarı seç',foreQ:'Yeniden atılacak 1 zarı seç',keep:'Değiştirme',ok:'Onayla',cancel:'Vazgeç',tileQ:v=>`Stajyer fişi ${v}: hemen yerleştir`,traffQ:v=>`Takım çalışması: siyah zar ${v}, yerleştir`,
@@ -395,7 +409,7 @@ tr:{lang:'DE',sub:'İniş oyunu, bilgisayar partnerle',solo:w=>`${w} koltuğunda
  sl:{ax:'dümen',en:'motor',ra:'telsiz',g:'iniş takımı',f:'flap',b:'fren',t:'buz freni',u:'buz freni',c:'kahve',ke:'yakıt',in:'stajyer'},
  l:{round:a=>`Tur ${a.n} başladı`,rrGet:()=>'Yeniden atma fişi alındı',traffic:a=>`Siyah zar ${a.v}: ${a.v}. alana uçak geldi`,noPlane:a=>`Siyah zar ${a.v}: uçak kalmadı`,roll:()=>'Zarlar atıldı',place:(a,w,s)=>`${w}: ${a.v} → ${s}${a.c?` (${a.c} kahve)`:''}`,pass:(a,w)=>`${w} zar bıraktı`,reroll:(a,w)=>`${w} yeniden atma fişi kullandı`,flex:()=>'Esneklik kullanıldı',swap:a=>`Takas: ${a.a} ↔ ${a.b}`,fore:()=>'Önsezi kullanıldı',timeout:()=>'Süre doldu',team:a=>`Takım çalışması: siyah zar ${a.v}`,burn:a=>`Yakıt −${a.n}, kalan ${a.f}`,axis:a=>`Yatış: ${a.a===0?'düz':Math.abs(a.a)+(a.a<0?' sola':' sağa')}`,wind:a=>`Rüzgâr ${sg(a.v)}`,calm:()=>'Sakin el: +1 kahve',prec:()=>'Hassasiyet: +1 yeniden atma',speed:a=>`Hız ${a.v}: ${a.m} alan ilerleme`,speedF:a=>`İniş hızı ${a.v}`,radio:a=>`Telsiz: ${a.v}. alandan 1 uçak çekildi`,radio0:a=>`Telsiz: ${a.v}. alanda uçak yok`,gear:()=>'İniş takımı açıldı, mavi işaret ilerledi',flap:()=>'Flap açıldı, turuncu işaret ilerledi',brk:()=>'Fren güçlendi',cof:()=>'+1 kahve',intern:a=>`Stajyer fişi alındı: ${a.v}`,lose:()=>'Uçuş kaybedildi',win:()=>'Başarılı iniş'},
  help:[['Amaç','7 turda uçağı birlikte indirin. Son turun sonunda: rotada uçak yok, iniş takımı ve flaplar yeşil, uçak düz, hız fren gücünü aşmıyor.'],['Tur','Önce konuşun, sonra 4’er zar atın. Sırayla birer zar koyarsınız. Mavi alanlar pilotun, turuncular yardımcı pilotun, iki renkliler ikinizin.'],['Dümen (zorunlu)','İki zar arasındaki fark kadar uçak, büyük atan tarafa yatar. ✕ işaretine ulaşırsa kaybedersiniz. Yatış sonraki tura kalır.'],['Motorlar (zorunlu)','Toplam mavi işaretin altındaysa 0, arada ise 1, turuncunun üstündeyse 2 alan ilerlersiniz. Bulunduğunuz alanda uçak varken ilerlemek çarpışmadır. İniş turunda toplam fren gücüyle karşılaştırılır.'],['Telsiz','Zar kadar sayın (1 = bulunduğunuz alan) ve oradan 1 uçak çekin.'],['İniş takımı ve flaplar','İniş takımı serbest sırada, flaplar yukarıdan aşağıya açılır. Her biri hız işaretini kaydırır.'],['Frenler','Sırayla 2, 4, 6. Fren olmadan inilmez.'],['Kahve','Kahve alanına herhangi bir zar koyun: 1 kahve (en çok 3). Her kahve bir zarı ±1 değiştirir.'],['Yeniden atma','↻ olan irtifada fiş alırsınız. Kullanınca ikiniz de istediğiniz zarları bir kez yeniden atarsınız.'],['Siyah zar ⬛','Tur başında bulunduğunuz alandaki her ⬛ için atılır ve çıkan alana uçak gelir.'],['Viraj','Alanda viraj işareti varsa oradan ilerlerken yatış yeşil bir işarette olmalı.'],['⛽ Yakıt','20 yakıtla başlarsınız. Alana konan zar kadar, zar yoksa tur sonunda 6 yakıt gider. 0 olabilir, altına inerse kaybedersiniz.'],['💧 Sızıntı','Yakıt alanı kapalı. Her tur motor zarlarının farkı + 1 yakıt gider.'],['🎓 Stajyer','Kendi alanınıza en yakın fişten farklı bir zar koyup fişi alır ve hemen kullanırsınız (kahve alanı hariç). İnişten önce 6 fiş de bitmeli.'],['🌬 Rüzgâr','Dümen çözülünce rüzgâr diski mevcut yatış kadar döner. Gösterdiği sayı motor toplamına eklenir, son turda da.'],['❄️ Buz freni','Aynı tur üstteki ve alttaki alana aynı değerde zar gerekir: 2, 3, 4, 5 sırasıyla. Hepsi tamamlanmalı.'],['⏱ Gerçek zaman','Zarlar atıldıktan sonra 60 saniyeniz var. Kalan zarlar sayılmaz.']]},
-de:{lang:'TR',sub:'Landeanflug mit Computer-Partner',solo:w=>`Den Platz „${w}“ übernimmt der Computer. Er sieht deine Würfel nicht, nur das Cockpit.`,lock:'Zugangscode',lockGo:'Öffnen',lockRem:'Auf diesem Gerät merken',lockBad:'Code falsch, bitte noch einmal',cloud:'Cloud-Speicher',cOn:'Verbunden, deine Flüge werden gespeichert.',cOff:'Nicht verbunden, deine Flüge liegen auf diesem Gerät.',cWait:'Verbinde …',cCode:'Dein Speichercode',cUse:'Auf anderem Gerät weiterspielen: dortigen Code eingeben',cGo:'Code verwenden',cBad:'Zu diesem Code gibt es keinen Spielstand',duo:'Ein Gerät, 2 Personen',bot:'Mit Computer',online:'Online',soon:'Online (folgt)',cont:'Weiterspielen',me:'Deine Rolle',P:'Pilot',C:'Co-Pilot',rules:'Regeln',lv:['Routine-Landung','Schwierige Bedingungen','Für Spitzenpiloten','Heldenhafte Landung'],
+de:{lang:'TR',sub:'Landeanflug mit Computer-Partner',solo:w=>`Den Platz „${w}“ übernimmt der Computer. Er sieht deine Würfel nicht, nur das Cockpit.`,learn:'Neu hier? Spiel lernen!',learn2:'Lernlevel wiederholen',learnS:'Kapitän Kauz zeigt dir alles Schritt für Schritt. Am Ende landest du selbst.',rulesAn:'Jede Regel als kleiner Film',lock:'Zugangscode',lockGo:'Öffnen',lockRem:'Auf diesem Gerät merken',lockBad:'Code falsch, bitte noch einmal',cloud:'Cloud-Speicher',cOn:'Verbunden, deine Flüge werden gespeichert.',cOff:'Nicht verbunden, deine Flüge liegen auf diesem Gerät.',cWait:'Verbinde …',cCode:'Dein Speichercode',cUse:'Auf anderem Gerät weiterspielen: dortigen Code eingeben',cGo:'Code verwenden',cBad:'Zu diesem Code gibt es keinen Spielstand',duo:'Ein Gerät, 2 Personen',bot:'Mit Computer',online:'Online',soon:'Online (folgt)',cont:'Weiterspielen',me:'Deine Rolle',P:'Pilot',C:'Co-Pilot',rules:'Regeln',lv:['Routine-Landung','Schwierige Bedingungen','Für Spitzenpiloten','Heldenhafte Landung'],
  start:'Flug starten',choose:n=>n===1?'Wähle 1 Fähigkeit':`Wähle ${n} Fähigkeiten`,round:'Runde',land:'Landerunde',roll:'Würfeln',brief:'Besprecht jetzt eure Strategie. Nach dem Wurf wird nicht über Würfelwerte geredet.',briefB:'Schau dir die Lage an und würfle, wenn du bereit bist.',
  show:w=>`${w}: meine Würfel zeigen`,turn:w=>`Am Zug: ${w}`,think:w=>`${w} überlegt …`,pick:'Würfel auswählen',where:'Gelb umrandetes Feld antippen',put:'Platzieren',no:'Dieser Würfel passt nirgends',pass:'Kein Feld frei, Würfel abgeben',next:'Nächste Runde',
  reroll:'Neu würfeln',rrQ:'Würfel zum Neuwerfen auswählen',flexQ:'1 Würfel zum Umdrehen wählen (1↔6, 2↔5, 3↔4)',swapQ:'1 Würfel zum Tauschen wählen',foreQ:'1 Würfel zum Neuwerfen wählen',keep:'Nichts ändern',ok:'Bestätigen',cancel:'Abbrechen',tileQ:v=>`Praktikant ${v}: sofort platzieren`,traffQ:v=>`Teamwork: schwarzer Würfel ${v}, platzieren`,
@@ -449,6 +463,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=
 /* ===== ANA EKRAN ===== */
 function home(){
  const wins=store.get('wins',{}),sv=store.get('save',null);let h=`${cloud(60,.9,4)}${cloud(150,.6,22)}<div class="home"><div class="top"><h1 class="logo">Kokpit</h1>${swit()}</div>${hero()}`;
+ {const d=store.get('learn',false);h+=`<button class="learn" data-a="learn"><span class="ow">${OWL}</span><span><b>${d?t.learn2:t.learn}</b>${t.learnS}</span></button>`}
  if(sv&&sv.phase!=='over')h+=`<button class="btn go w" data-a="cont">${t.cont}: ${SC[sv.sc].code}, ${t.round} ${sv.round+1}</button>`;
  h+=`<div class="card"><div class="row">${['P','C'].map(w=>`<button class="seat ${w} ${me===w?'on':''}" data-a="me" data-v="${w}" aria-pressed="${me===w}">${face(w)}${t[w]}</button>`).join('')}</div><p class="mut" style="margin:9px 2px 0;font-size:14px">${t.solo(t[me==='P'?'C':'P'])}</p></div>`;
  for(let l=0;l<4;l++){h+=`<div><div class="lv"><i style="background:${LVC[l]}"></i>${t.lv[l]}</div>`;SC.forEach((s,i)=>{if(s.lv===l)h+=`<button class="sc" style="--lc:${LVC[l]}" data-a="sc" data-v="${i}"><b>${s.code}</b><span>${s.name}</span><span class="ic">${s.mods.map(m=>MI[m]).join('')}${s.ab?'★'+s.ab:''}</span><span class="ok">${wins[s.id]?'🏅':''}</span></button>`});h+='</div>'}
@@ -472,13 +487,13 @@ function gauge(sl){
   if(Math.abs(i)===3)m+=`<path d="M${x-5} ${y-5}l10 10m0-10-10 10" stroke="#ff5a4d" stroke-width="4" stroke-linecap="round"/>`;
   else{const col=c?(c[i+2]==='o'?'#3ee07f':'#ff5a4d'):i===0?'#fff':'#9fc0d8';m+=`<path transform="rotate(${i*27} ${X} ${Y})" d="M${X-6} ${Y-64}h12l-6 11z" fill="${col}"/>`}}
  const e1=G.slots.enP;
- return`<div class="gau">${sl('axP',svg('ax'),'P')}<svg viewBox="0 0 250 184" role="img" aria-label="${t.c.axis} ${G.axis}, ${t.speed} ${G.speed??''}">${a}<circle cx="${X}" cy="${Y}" r="70" fill="#17324d"/><clipPath id="hc"><circle cx="${X}" cy="${Y}" r="48"/></clipPath><g id="disc" style="transform-origin:${X}px ${Y}px;transform:rotate(${lastAng}deg)"><g clip-path="url(#hc)"><rect x="70" y="20" width="110" height="54" fill="#5cc8ff"/><circle cx="104" cy="46" r="7" fill="#fff"/><circle cx="113" cy="43" r="9" fill="#fff"/><circle cx="122" cy="47" r="6" fill="#fff"/><circle cx="147" cy="42" r="8" fill="#ffd83d"/><path d="M70 74h110v54H70z" fill="#52bf62"/><path d="M70 84c20-14 40-10 55-6s36 0 55-8v58H70z" fill="#3aa552"/><path d="M70 74h110" stroke="#fff" stroke-width="2.500"/></g><path d="M${X-9} ${Y-40}h18l-9-13z" fill="#ffc928" stroke="#17324d" stroke-width="1.500"/></g>${m}<g fill="#ff5a4d" stroke="#fff" stroke-width="2"><path d="M${X-38} ${Y-1}l30-4v11z"/><path d="M${X+38} ${Y-1}l-30-4v11z"/><path d="M${X-4} ${Y-7}l4-16 4 16z"/><circle cx="${X}" cy="${Y}" r="9"/></g></svg>${sl('axC',svg('ax'),'C')}</div>`}
+ return`<div class="gau">${sl('axP',svg('ax'),'P')}<svg id="gsvg" viewBox="0 0 250 184" role="img" aria-label="${t.c.axis} ${G.axis}, ${t.speed} ${G.speed??''}">${a}<circle cx="${X}" cy="${Y}" r="70" fill="#17324d"/><clipPath id="hc"><circle cx="${X}" cy="${Y}" r="48"/></clipPath><g id="disc" style="transform-origin:${X}px ${Y}px;transform:rotate(${lastAng}deg)"><g clip-path="url(#hc)"><rect x="70" y="20" width="110" height="54" fill="#5cc8ff"/><circle cx="104" cy="46" r="7" fill="#fff"/><circle cx="113" cy="43" r="9" fill="#fff"/><circle cx="122" cy="47" r="6" fill="#fff"/><circle cx="147" cy="42" r="8" fill="#ffd83d"/><path d="M70 74h110v54H70z" fill="#52bf62"/><path d="M70 84c20-14 40-10 55-6s36 0 55-8v58H70z" fill="#3aa552"/><path d="M70 74h110" stroke="#fff" stroke-width="2.500"/></g><path d="M${X-9} ${Y-40}h18l-9-13z" fill="#ffc928" stroke="#17324d" stroke-width="1.500"/></g>${m}<g fill="#ff5a4d" stroke="#fff" stroke-width="2"><path d="M${X-38} ${Y-1}l30-4v11z"/><path d="M${X+38} ${Y-1}l-30-4v11z"/><path d="M${X-4} ${Y-7}l4-16 4 16z"/><circle cx="${X}" cy="${Y}" r="9"/></g></svg>${sl('axC',svg('ax'),'C')}</div>`}
 function windDial(){return`<svg viewBox="0 0 60 60" width="54" height="54" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#17324d"/>${WIND.map((v,i)=>{const a=i*18*Math.PI/180;return`<circle cx="${30+24*Math.sin(a)}" cy="${30-24*Math.cos(a)}" r="2.600" fill="${v>0?'#ffc24b':v<0?'#58d68d':'#9db0b6'}"/>`}).join('')}<path transform="rotate(${G.wind*18} 30 30)" d="M30 11l5 15 11 7v3l-11-3-2 10 4 4H23l4-4-2-10-11 3v-3l11-7z" fill="#fff"/></svg>`}
 const lamp=on=>`<span class="lamp ${on?'on':''}"></span>`;
 function game(){
  const S=SC[G.sc],can={};if(U.sel&&!U.mode)choices().forEach(a=>can[a.id]=a);
  const sl=(id,lab,c)=>slotH(id,lab,c,can),A=E.airport(G),wL=(x,on)=>`<div class="lampw">${x}${lamp(on)}</div>`;
- let h=`<div class="bar"><button class="ib" data-a="menu" aria-label="${t.menu}">☰</button><b>${S.code}</b><span class="rd">${E.final(G)?t.land:`${t.round} ${G.round+1}/7`}</span><span class="sp"></span>${swit()}</div><div class="track">`;
+ let h=`<div class="bar"><button class="ib" data-a="${TU?'texit':'menu'}" aria-label="${TU?tx().exit:t.menu}">${TU?'✕':'☰'}</button><b>${S.code}</b><span class="rd">${E.final(G)?t.land:`${t.round} ${G.round+1}/7`}</span><span class="sp"></span>${swit()}</div><div class="track">`;
  S.tr.forEach((c,i)=>{const n=G.planes[i],r=i-G.pos+1;h+=`<div class="cell ${i<G.pos?'past':''} ${i===G.pos?'now':''} ${i===G.pos&&n?'hot':''}"><small>${r>0?r:''}</small>${curve(c.c)}<span class="pl">${n?'✈\uFE0E'+(n>1?n:''):''}</span><span class="cb">${i===A?'🛬':c.d?'<i class="cu"></i>'+(c.d>1?c.d:''):''}</span>${i===G.pos?`<svg class="you" style="animation-delay:${now()}" viewBox="0 0 110 60" aria-hidden="true">${plane('#fff','#ff5a4d')}</svg>`:''}</div>`});
  h+='</div><div class="alt">';for(let i=0;i<7;i++)h+=`<div class="${i%2?'C':'P'} ${i<G.round?'past':''} ${i===G.round?'now':''}">${i===6?'🛬':6000-i*1000}${E.rrAlts(G).includes(i)&&i>=G.round?'↻':''}</div>`;
  const gp=G.gear,top=`<svg viewBox="0 0 50 50" width="46" height="46" aria-hidden="true"><path d="M25 3c3 0 4 5 4 10l17 13v5l-17-5-1 12 6 5v3l-9-2-9 2v-3l6-5-1-12-17 5v-5l17-13c0-5 1-10 4-10z" fill="#fff" stroke="#134a9e" stroke-width="2"/>${[[25,11],[19,27],[31,27]].map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.500" fill="${gp[i]?'#1fae5c':'#9db7d8'}"/>`).join('')}</svg>`;
@@ -492,7 +507,7 @@ function game(){
  if(E.has(G,'fuel')||E.has(G,'leak')){const f=Math.max(0,G.fuel);h+=`<div class="mod">${E.has(G,'fuel')?sl('ke',svg('ke'),'B'):'<span style="font-size:22px">💧</span>'}<div style="flex:1"><div class="mut" style="font-size:13px;margin-bottom:3px">${t.fuel}${E.has(G,'leak')?` · ${t.leak}`:''}</div><div class="fb"><i style="width:${f*5}%;background:${f>11?'#1fae5c':f>5?'#ffb100':'#e03b3b'}"></i></div></div><b class="n">${G.fuel<0?'✕':f}</b></div>`}
  if(E.has(G,'wind'))h+=`<div class="mod">${windDial()}<div style="flex:1"><b>${t.wind} ${sg(w)}</b><div class="mut" style="font-size:13px">${t.windT}</div></div></div>`;
  if(E.has(G,'intern'))h+=`<div class="mod">${sl('inP',svg('in'),'P')}<div class="tiles">${G.intern.map(x=>x?`<div>${x}</div>`:'<div class="no">✓</div>').join('')}</div>${sl('inC',svg('in'),'C')}</div>`;
- h+='<div class="pad"></div>'+dock();
+ h+='<div class="pad"></div>'+(TU?tDock():dock());
  app.innerHTML=cloud(4,.7,9)+cloud(70,1,27)+h;pop='';U.roll=false;const ang=G.axis*27;if(ang!==lastAng){const d=$('#disc');d&&d.getBoundingClientRect();requestAnimationFrame(()=>{const x=$('#disc');if(x)x.style.transform=`rotate(${ang}deg)`});lastAng=ang}}
 function check(){
  const P=G.planes.reduce((a,b)=>a+b,0),g=G.gear.reduce((a,b)=>a+b,0),r=(k,v,ok)=>`<span>${t.c[k]}</span><b class="${ok?'g':'r'}">${v}</b>`;
@@ -540,21 +555,22 @@ function turnUI(w,nm){
 /* ===== PENCERELER ===== */
 function sheetH(){
  if(!sheet)return'';let b='';const k=sheet.k;
- if(k==='pre'){const s=SC[sheet.i];b=`<h2>${s.code} ${s.name}</h2><p class="mut">${t.lv[s.lv]}</p>${s.mods.map(m=>{const x=t.help.find(h=>h[0].startsWith(MI[m]));return`<h3>${x[0]}</h3><p>${x[1]}</p>`}).join('')}`;
+ if(k==='pre'){const s=SC[sheet.i];b=`<h2>${s.code} ${s.name}</h2><p class="mut">${t.lv[s.lv]}</p>${s.mods.map(m=>{const i=t.help.findIndex(h=>h[0].startsWith(MI[m])),x=t.help[i];return`<div class="rule"><h3>${x[0]}</h3>${anim(i)}<p>${x[1]}</p></div>`}).join('')}`;
   if(s.ab)b+=`<h3>${t.choose(s.ab)}</h3>`+ABIL.map(a=>`<button class="ab ${sheet.ab.includes(a)?'on':''}" data-a="pab" data-v="${a}"><b>${t.ab[a][0]}</b><span>${t.ab[a][1]}</span></button>`).join('');
   b+=`<div class="row" style="margin-top:12px"><button class="btn" data-a="close">${t.cancel}</button><button class="btn go" data-a="start" ${sheet.ab.length===s.ab?'':'disabled'}>${t.start}</button></div>`}
  if(k==='menu')b=`<h2>${SC[G.sc].code} ${SC[G.sc].name}</h2>${check()}${G.ab.map(a=>`<p><b>★ ${t.ab[a][0]}</b><br><span class="mut">${t.ab[a][1]}</span></p>`).join('')}<div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-a="help">${t.rules}</button><button class="btn" data-a="log">${t.log}</button><button class="btn" data-a="snd">${t.snd}: ${snd?'🔊':'🔇'}</button><button class="btn" data-a="restart">${t.restart}</button><button class="btn" data-a="quit">${t.quit}</button><button class="btn go" data-a="close">${t.close}</button></div>`;
- if(k==='help')b=`<h2>${t.rules}</h2>${t.help.map(x=>`<h3>${x[0]}</h3><p>${x[1]}</p>`).join('')}<button class="btn go w" data-a="close">${t.close}</button>`;
+ if(k==='help')b=`<h2>${t.rules}</h2><p class="mut">${t.rulesAn}</p><button class="learn" data-a="learn"><span class="ow">${OWL}</span><span><b>${t.learn}</b>${t.learnS}</span></button>${t.help.map((x,i)=>`<div class="rule"><h3>${x[0]}</h3>${anim(i)}<p>${x[1]}</p></div>`).join('')}<button class="btn go w" data-a="close">${t.close}</button>`;
  if(k==='cloud')b=`<h2>${t.cloud}</h2><p>${CL.on?t.cOn:CL.st==='wait'?t.cWait:t.cOff}</p><h3>${t.cCode}</h3><p class="code">${CL.code.match(/.{4}/g).join('-')}</p><h3><label for="cc">${t.cUse}</label></h3><input id="cc" class="inp" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH-JKLM">${sheet.bad?`<p class="r">${t.cBad}</p>`:''}<div class="row" style="margin-top:10px"><button class="btn" data-a="close">${t.close}</button><button class="btn go" data-a="ccgo" ${CL.on?'':'disabled'}>${t.cGo}</button></div>`;
  if(k==='log')b=`<h2>${t.log}</h2><ul class="lg">${G.log.slice().reverse().map(e=>`<li>${logText(e)}</li>`).join('')}</ul><button class="btn go w" style="margin-top:12px" data-a="close">${t.close}</button>`;
  if(k==='over'){const r=G.res;b=r.win?`<svg class="big" viewBox="0 0 110 60" aria-hidden="true">${plane()}</svg><h2 class="g">🎉 ${t.win}</h2><p>${t.winT}</p>${check()}`:`<svg class="big" viewBox="0 0 110 60" style="transform:rotate(24deg)" aria-hidden="true">${plane('#dfe6eb','#8b9aa6')}</svg><h2 class="r">${t.lose}</h2><p>${t.why[r.why]}${r.x.m?' '+r.x.m.map(m=>t.c[m]).join(', ')+'.':''}</p>${check()}`;
   b+=`<div class="row"><button class="btn" data-a="quit">${t.quit}</button><button class="btn go" data-a="restart">${t.again}</button></div><button class="btn w" style="margin-top:8px" data-a="close">${t.close}</button>`}
  const W=k==='over'&&G.res.win,cf=W?Array.from({length:36},(_,i)=>`<i class="cf" style="left:${i*2.8}%;background:${['#ff5a4d','#ffc928','#1f6fe5','#1fae5c','#ff8c2b'][i%5]};animation-duration:${2.4+i%7*.35}s;animation-delay:-${i*.37%3}s"></i>`).join(''):'';
  return`<div class="ov" data-a="bg">${cf}<div class="sheet ${k==='over'&&!W&&U.sk!=='over'?'bad':''}" role="dialog" aria-modal="true">${b}</div></div>`}
-function render(){document.documentElement.lang=lang;if(!open_)return lock();const o=$('.sheet'),y=o?o.scrollTop:0;G?game():home();app.insertAdjacentHTML('beforeend',sheetH());const n=$('.sheet');if(n&&U.sk===(sheet&&sheet.k))n.scrollTop=y;U.sk=sheet&&sheet.k;tick()}
+function render(){document.documentElement.lang=lang;if(!open_)return lock();const o=$('.sheet'),y=o?o.scrollTop:0;G?game():home();app.insertAdjacentHTML('beforeend',sheetH());const n=$('.sheet');if(n&&U.sk===(sheet&&sheet.k))n.scrollTop=y;U.sk=sheet&&sheet.k;if(TU&&G&&open_)tMark();tick()}
 function reset(show){U={show:show||null}}
 /* ===== HAMLE UYGULA (online sürümde Firebase buraya bağlanacak) ===== */
 function commit(a){
+ if(TU){if(!E.act(G,a))return false;lastSlot=pop=a.id;beep('put');tNext();return true}
  if(!E.act(G,a))return false;
  if(a.t==='place'){lastSlot=a.id;pop=a.id;beep(human(a.w)?'put':'bot')}if(a.t==='next')lastSlot='';
  const w=E.active(G),keep=U.show===w?w:null;reset(keep);if(a.t==='roll'){U.roll=true;beep('roll')}if(G.phase==='over')beep(G.res.win?'win':'lose');
@@ -586,7 +602,156 @@ const H={
  mno(){if(U.ans){commit({t:'answer',w:E.active(G),dice:[]});return false}U.mode=null},
  mok(){commit({t:U.ans?'answer':U.mode,w:E.active(G),dice:U.marks});return false},
 };
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const r=H[el.dataset.a](el.dataset.v,e,el);if(r!==false)render()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;if(TU&&!sheet&&!tClick(el.dataset.a,el.dataset.v))return;const r=H[el.dataset.a](el.dataset.v,e,el);if(r!==false)render()});
+/* ===== KAPTAN BAYKUŞ: adım adım öğrenme bölümü (gerçek tabloda, hazır zarlarla) ===== */
+const OWL=`<svg viewBox="0 0 100 104" aria-hidden="true"><ellipse cx="50" cy="66" rx="34" ry="36" fill="#8a6a4a"/><ellipse cx="50" cy="75" rx="22" ry="23" fill="#e8d4b0"/><path d="M17 60q-9 16 3 30M83 60q9 16-3 30" stroke="#6b4f33" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="36" cy="50" r="14" fill="#fff" stroke="#5a4028" stroke-width="3"/><circle cx="64" cy="50" r="14" fill="#fff" stroke="#5a4028" stroke-width="3"/><g class="blink"><circle cx="38" cy="52" r="6" fill="#1a1410"/><circle cx="62" cy="52" r="6" fill="#1a1410"/><circle cx="40" cy="50" r="2" fill="#fff"/><circle cx="64" cy="50" r="2" fill="#fff"/></g><path d="M46 61l4 9 4-9z" fill="#e8a020"/><path d="M38 80q12 6 24 0M38 88q12 6 24 0" stroke="#c8b088" stroke-width="2" fill="none"/><path d="M18 32C20 4 80 4 82 32z" fill="#134a9e"/><path d="M14 30h72q2 9-6 9H20q-8 0-6-9z" fill="#0c2f66"/><circle cx="50" cy="20" r="6" fill="#ffc928"/></svg>`;
+const b_=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const X=(tr,de,o)=>Object.assign({tr,de},o||{});
+/* adım: p={i,id,v} oyuncu hamlesi · c={i,id} partner hamlesi · hl=parlayan yerler */
+const LES=[{
+ name:X('İlk turun','Deine erste Runde'),
+ set(){G=E.create(0,[],'bot');G.me='P';G.sim=0;G.dice={P:[4,3,2,5],C:[3,3,1,6]};G.phase='place';G.used={}},
+ st:[
+ X('Merhaba! Ben **Kaptan Baykuş**.<br>Sana uçak indirmeyi öğreteceğim. Çok yavaş, adım adım. **Hiçbir şeyi bozamazsın!**','Hallo! Ich bin **Kapitän Kauz**.<br>Ich zeige dir, wie man ein Flugzeug landet. Ganz langsam, Schritt für Schritt. **Du kannst nichts kaputt machen!**'),
+ X('Bu bizim **yolumuz**. Küçük uçak **biziz**.<br>En sağdaki **havalimanına** varmamız lazım.','Das ist unser **Weg**. Das kleine Flugzeug sind **wir**.<br>Ganz rechts ist der **Flughafen**, da wollen wir hin.',{hl:['.track']}),
+ X('Bunlar **turlar**. Her turda alçalıyoruz.<br>**7 tur** var. Son turda yere iniyoruz.','Das sind die **Runden**. Jede Runde sinken wir.<br>Es gibt **7 Runden**. In der letzten landen wir.',{hl:['.alt']}),
+ X('**Mavi** alanlar **senin**. **Turuncu** alanlar partnerinin.<br>İki renkli olanlar ikinizin.','**Blaue** Felder gehören **dir**. **Orange** Felder deinem Partner.<br>Zweifarbige gehören euch beiden.',{hl:['.colP','.colC']}),
+ X('Bunlar **senin zarların**. Sırayla **birer zar** koyarsınız: önce sen, sonra partnerin.','Das sind **deine Würfel**. Ihr legt abwechselnd **je einen**: erst du, dann dein Partner.',{hl:['.hand']}),
+ X('**Sarı ünlem !** olan alanlar **her tur dolmak zorunda**.<br>Boş kalırsa kaybederiz! Önce onları yapalım.','Felder mit **gelbem !** müssen **jede Runde voll** sein.<br>Bleiben sie leer, verlieren wir! Die machen wir zuerst.',{hl:['[data-v=axP]','[data-v=enP]']}),
+ X('Bu **dümen**. Uçağı **düz** tutar.','Das ist das **Ruder**. Es hält das Flugzeug **gerade**.',{p:{i:0,id:'axP'}}),
+ X('Partnerin **3** koydu, sen **4**.<br>Fark **1**: uçak **1 adım sana** yattı.<br>**✕ işaretine** gelirse düşeriz. Yani: **yakın sayılar koyun!**','Dein Partner legt **3**, du hattest **4**.<br>Unterschied **1**: Das Flugzeug kippt **1 Schritt zu dir**.<br>Beim **✕** stürzen wir ab. Also: **ähnliche Zahlen legen!**',{c:{i:0,id:'axC'},hl:['#gsvg']}),
+ X('Bu **motor**. Hızımızı belirler.','Das ist das **Triebwerk**. Es bestimmt unser Tempo.',{p:{i:1,id:'enP'}}),
+ X('3 + 3 = **6**. Bu sayı **yeşil** bölgede: **1 alan ilerledik!**<br>Gri = duruyoruz. Yeşil = 1 alan. Sarı = 2 alan.','3 + 3 = **6**. Die Zahl liegt im **grünen** Bereich: **1 Feld vorwärts!**<br>Grau = stehen bleiben. Grün = 1 Feld. Gelb = 2 Felder.',{c:{i:1,id:'enC'},hl:['#gsvg','.cell.now']}),
+ X('Dikkat! Önümüzde, **2 numaralı alanda** başka bir uçak var.<br>Oraya varıp **ilerlersek çarparız**. Onu göndermeliyiz.','Achtung! Vor uns auf **Feld 2** ist ein anderes Flugzeug.<br>Fliegen wir da **einfach weiter, krachen wir zusammen**. Es muss weg.',{hl:['.cell:nth-child(3)']}),
+ X('Bu **telsiz**. **2** koyarsan 2 numaralı alandaki uçak gider.','Das ist der **Funk**. Mit einer **2** schickst du das Flugzeug auf Feld 2 weg.',{p:{i:2,id:'raP'}}),
+ X('Uçak gitti, **yol açık!** 🎉<br>Partnerin de bir **flap** açtı. Lambası **yeşil** yandı.','Weg ist es, **freie Bahn!** 🎉<br>Dein Partner hat eine **Landeklappe** ausgefahren. Die Lampe ist **grün**.',{c:{i:2,id:'f0'},hl:['.cell:nth-child(3)','[data-v=f0]']}),
+ X('Bunlar **iniş takımı**, yani tekerlekler. İnmeden önce **üçü de yeşil** olmalı.<br>5 zarın **5/6** alanına uyar.','Das ist das **Fahrwerk**, also die Räder. Vor der Landung müssen **alle drei grün** sein.<br>Deine 5 passt auf **5/6**.',{p:{i:3,id:'g2'}}),
+ X('Tekerlek açıldı! Partnerin son zarını **kahveye** koydu.<br>**1 kahve = bir zarı 1 artır veya azalt.** Birazdan kullanacağız!','Rad ausgefahren! Dein Partner legt den letzten Würfel auf **Kaffee**.<br>**1 Kaffee = einen Würfel um 1 ändern.** Den brauchen wir gleich!',{c:{i:3,id:'c0'},hl:['[data-v=g2]','.tray .cup']}),
+ X('**İlk turun bitti, harikasın!** 🎉<br>Şimdi hızlıca son tura atlıyoruz: **uçağı sen indireceksin!**','**Runde 1 geschafft, super!** 🎉<br>Jetzt springen wir zur letzten Runde: **Du landest das Flugzeug!**',{next:1}),
+ ]},{
+ name:X('İniş!','Die Landung!'),
+ set(){G=E.create(0,[],'bot');G.me='P';Object.assign(G,{round:6,pos:6,planes:[0,0,0,0,0,0,1],gear:[1,1,1],flaps:4,brakes:1,axis:-1,coffee:1,rr:0,phase:'place',dice:{P:[5,3,1,2],C:[4,2,6,3]},turn:'P'})},
+ st:[
+ X('**Son tur!** Havalimanındayız. 🛬<br>İnmek için **4 şey** lazım. Hepsine bakalım.','**Letzte Runde!** Wir sind am Flughafen. 🛬<br>Zum Landen brauchen wir **4 Dinge**. Schauen wir sie an.',{hl:['.cell.now']}),
+ X('**1.** Tekerlekler ve flaplar **yeşil** olmalı.<br>Hepsi yanıyor. **Tamam!** ✅','**1.** Räder und Klappen müssen **grün** sein.<br>Alle leuchten. **Passt!** ✅',{hl:['.colP','.colC']}),
+ X('**2.** Uçak **dümdüz** olmalı.<br>Şu an 1 adım sola yatık. Bunu düzelteceğiz.','**2.** Das Flugzeug muss **ganz gerade** sein.<br>Es kippt noch 1 Schritt nach links. Das ändern wir.',{hl:['#gsvg']}),
+ X('**3.** Bulunduğumuz alanda **uçak kalmamalı**.<br>Burada bir tane var. Göndereceğiz.','**3.** Auf unserem Feld darf **kein Flugzeug** mehr stehen.<br>Hier ist noch eins. Das schicken wir weg.',{hl:['.cell.now']}),
+ X('**4.** Hızımız **frenimizden büyük olmamalı**.<br>Şimdi fren sadece **2**\'ye yetiyor. Bu çok az!','**4.** Unser Tempo darf **nicht höher als die Bremse** sein.<br>Sie schafft gerade nur **2**. Das ist zu wenig!',{hl:['.brk']}),
+ X('**4 numaralı freni** açalım. Ama elinde 4 yok, **5 var**.<br>İşte **kahve** burada işe yarıyor!','Wir brauchen die **Bremse 4**. Du hast aber keine 4, nur eine **5**.<br>Genau dafür ist der **Kaffee** da!',{p:{i:0,id:'b1',v:4}}),
+ X('Süper! Fren artık **4**\'e kadar yetiyor.<br>Partnerin dümene **4** koydu. Sen de düzeltmek için **ondan 1 az** koymalısın.','Super! Die Bremse schafft jetzt **4**.<br>Dein Partner legt **4** ans Ruder. Zum Geradestellen brauchst du **1 weniger**.',{c:{i:0,id:'axC'},hl:['.brk','[data-v=axC]']}),
+ X('4 − 1 = **3**. Dümene **3** koy!','4 − 1 = **3**. Leg die **3** ans Ruder!',{p:{i:1,id:'axP'}}),
+ X('**Dümdüz!** ✅ Partnerin motora **2** koydu.','**Kerzengerade!** ✅ Dein Partner legt **2** ins Triebwerk.',{c:{i:1,id:'enC'},hl:['#gsvg','[data-v=enC]']}),
+ X('Şimdi bu alandaki uçağı gönder.<br>Bulunduğumuz alan hep **1 numara**. Yani telsize **1**!','Jetzt schick das Flugzeug hier weg.<br>Unser eigenes Feld ist immer **Nummer 1**. Also die **1** in den Funk!',{p:{i:2,id:'raP'}}),
+ X('**Yol açık!** ✅ Bir tek hız kaldı.','**Bahn frei!** ✅ Jetzt fehlt nur noch das Tempo.',{c:{i:2,id:'c0'},hl:['.cell.now']}),
+ X('Partnerde 2 var. 2 + 2 = **4**. Fren tam **4**\'e yetiyor.<br>**Motora 2 koy ve indir!**','Dein Partner hat 2. 2 + 2 = **4**. Die Bremse schafft genau **4**.<br>**Leg die 2 ins Triebwerk und lande!**',{p:{i:3,id:'enP'}}),
+ X('Yavaşlıyoruz … tekerlekler yerde …','Wir werden langsamer … die Räder setzen auf …',{c:{i:3,id:'raC1'},hl:['#gsvg']}),
+ X('**İNDİN! Artık pilotsun!** 🏅','**GELANDET! Du bist jetzt Pilot!** 🏅',{fin:1}),
+ ]}];
+const TX=X({die:v=>`Önce **${v}** zarına dokun`,cof:'Şimdi **−** düğmesine bas: 5, 4 olur',slot:'Şimdi **parlayan alana** dokun',put:'Son olarak **yeşil düğmeye** bas',next:'Devam ➜',go:'Son tura geç 🛬',wait:'Partnerin zar koyuyor …',
+ no:['Orası değil, **parmağın gösterdiği** yere dokun 👇','Az kaldı! **Parlayan yere** bak ✨','Acele yok 😄 **Parlayan yere** dokun'],read:'Önce oku, sonra **Devam**\'a bas 😊',play:'Montréal\'i oyna',again:'Dersi tekrarla',home:'Ana ekrana dön',les:'Ders',exit:'Dersten çık',
+ sum:[['❗','Her tur **dümen** ve **motor** dolmalı'],['⚖️','Dümen: partnerle **yakın sayılar**'],['📻','Uçakları **telsizle** gönder'],['🟢','Tekerlek ve flaplar **yeşil**'],['🛑','İnişte hız **fren kadar** veya az'],['☕','Zar uymazsa **kahve** kullan']]},
+ {die:v=>`Tippe zuerst auf die **${v}**`,cof:'Drücke jetzt auf **−**: aus 5 wird 4',slot:'Tippe jetzt auf das **leuchtende Feld**',put:'Drücke zum Schluss den **grünen Knopf**',next:'Weiter ➜',go:'Zur letzten Runde 🛬',wait:'Dein Partner legt einen Würfel …',
+ no:['Nicht dort. Tippe, wo der **Finger hinzeigt** 👇','Fast! Schau auf das **leuchtende Feld** ✨','Keine Eile 😄 Tippe auf das **Leuchtende**'],read:'Erst lesen, dann auf **Weiter** drücken 😊',play:'Montréal spielen',again:'Lektion wiederholen',home:'Zum Startbildschirm',les:'Lektion',exit:'Lektion beenden',
+ sum:[['❗','Jede Runde **Ruder** und **Triebwerk** belegen'],['⚖️','Ruder: **ähnliche Zahlen** wie der Partner'],['📻','Flugzeuge per **Funk** wegschicken'],['🟢','Räder und Klappen **grün**'],['🛑','Bei der Landung Tempo **höchstens so hoch wie die Bremse**'],['☕','Passt ein Würfel nicht: **Kaffee** nutzen']]});
+let TU=null; // {l,s,wait,nudge,n}
+const tS=()=>LES[TU.l].st[TU.s],tx=()=>TX[lang];
+function learn(l){clearTimeout(botT);sheet=null;TU={l:l||0,s:0,wait:false,nudge:'',n:0};LES[TU.l].set();lastAng=G.axis*27;lastSlot='';pop='';reset();U.roll=true;tIn();window.scrollTo(0,0);render()}
+function tIn(){const s=tS();TU.nudge='';if(s.fin){beep('win');store.set('learn',true)}
+ if(s.c){TU.wait=true;const me=TU,k=TU.s;setTimeout(()=>{if(TU!==me||TU.s!==k)return;const a={t:'place',w:'C',i:s.c.i,id:s.c.id,v:G.dice.C[s.c.i]};E.act(G,a);pop=a.id;TU.wait=false;beep('bot');render()},950)}}
+function tNext(){const s=tS();if(s.next){learn(1);return}TU.s++;U={};tIn();render()}
+// beklenen dokunuş
+function tWant(){const s=tS();if(TU.wait||s.fin)return null;if(!s.p)return{a:'tnext',v:undefined,m:s.next?'go':'next'};
+ const p=s.p,v0=G.dice.P[p.i],v=p.v||v0;if(!U.sel||U.sel.i!==p.i)return{a:'die',v:''+p.i,m:'die',x:v0};if(U.sel.v!==v)return{a:'pm',v:v<U.sel.v?'-1':'1',m:'cof'};if(U.tgt!==p.id)return{a:'slot',v:p.id,m:'slot'};return{a:'put',v:undefined,m:'put'}}
+function tClick(a,v){ // true = normal akışa bırak
+ if(['lang','texit','tplay','tagain'].includes(a))return true;
+ const w=tWant();if(!w)return false;
+ if(a===w.a&&(w.v===undefined||w.v===v)){TU.nudge='';return true}
+ if(a==='slot'&&U.tgt&&v===U.tgt)return true;
+ TU.nudge=w.a==='tnext'?tx().read:tx().no[TU.n++%3];if(navigator.vibrate)navigator.vibrate(30);render();return false}
+function tDock(){
+ const s=tS(),w=tWant(),x=tx(),L=LES[TU.l];let h=`<div class="dock tut"><div class="owl">${OWL}</div><div class="tdots" aria-label="${x.les} ${TU.l+1}/2">${L.st.map((_,i)=>`<i class="${i<=TU.s?'on':''}"></i>`).join('')}</div>`;
+ h+=`<div class="say"><small>${x.les} ${TU.l+1}/2 · ${L.name[lang]}</small><p>${TU.wait?`<span class="think"><i>${b_(x.wait)}</i></span>`:b_(s[lang])}</p>`;
+ if(s.fin)h+=`<div class="tsum">${x.sum.map(q=>`<span>${q[0]}</span><span>${b_(q[1])}</span>`).join('')}</div><button class="btn go w" data-a="tplay">✈️ ${x.play}</button><div class="row" style="margin-top:9px"><button class="btn" data-a="tagain">${x.again}</button><button class="btn" data-a="texit">${x.home}</button></div>`;
+ h+='</div>';
+ if(TU.nudge)h+=`<div class="nudge">${b_(TU.nudge)}</div>`;
+ else if(w&&w.a!=='tnext')h+=`<div class="todo">👉 ${b_(w.m==='die'?x.die(w.x):x[w.m])}</div>`;
+ if(!s.fin){
+  const S=U.sel;h+=`<div class="row${w&&w.a!=='tnext'&&w.a!=='slot'&&w.a!=='put'?' fr':''}" style="justify-content:space-between">${hand('P',!!s.p)}${S&&s.p&&s.p.v?`<div class="row" style="gap:6px"><button class="pm" data-a="pm" data-v="-1">−</button><button class="pm" data-a="pm" data-v="1">+</button></div>`:''}</div>`;
+  if(U.tgt)h+=`<button class="btn go w" style="margin-top:8px" data-a="put">${t.put}: ${S.v} → ${slotName(U.tgt)}</button>`;
+  else if(w&&w.a==='tnext')h+=`<button class="btn go w" style="margin-top:8px" data-a="tnext">${x[w.m]}</button>`}
+ return h+'</div>'}
+function tMark(){ // parlatma + parmak + görünür yere kaydırma
+ const s=tS(),w=tWant();let el=null;
+ if(w&&w.a!=='tnext'){el=document.querySelector(`#app [data-a="${w.a}"]${w.v!==undefined?`[data-v="${w.v}"]`:''}`);if(el){el.classList.add('tg');if(w.a!=='put')el.insertAdjacentHTML('beforeend','<i class="fing" aria-hidden="true">👇</i>')}}
+ let see=el&&!el.closest('.dock')?el:null;
+ if(!s.p&&!TU.wait)(s.hl||[]).forEach(q=>document.querySelectorAll('#app '+q).forEach(e=>{e.classList.add('tg');if(!see&&!e.closest('.dock'))see=e}));
+ if(s.fin)app.insertAdjacentHTML('beforeend',`<div class="cfw">${confetti()}</div>`);
+ if(see){const r=see.getBoundingClientRect(),d=document.querySelector('.dock').getBoundingClientRect().top-20,top=70;let y=0;if(r.bottom>d)y=Math.min(r.bottom-d,r.top-top);else if(r.top<top)y=r.top-top;if(Math.abs(y)>3)window.scrollBy({top:y,behavior:'smooth'})}}
+const confetti=()=>Array.from({length:36},(_,i)=>`<i class="cf" style="left:${i*2.8}%;background:${['#ff5a4d','#ffc928','#1f6fe5','#1fae5c','#ff8c2b'][i%5]};animation-duration:${2.4+i%7*.35}s;animation-delay:-${i*.37%3}s"></i>`).join('');
+Object.assign(H,{learn(){learn(0);return false},tnext(){tNext();return false},texit(){TU=null;G=null;sheet=null;reset();window.scrollTo(0,0)},tplay(){TU=null;me='P';store.set('me','P');G=null;reset();begin(0,[]);return false},tagain(){learn(0);return false}});
+
+/* ===== HAREKETLİ KURAL KARTLARI (SVG animasyon, sürekli döner) ===== */
+const AN=(()=>{
+ const f=n=>+n.toFixed(3);
+ // zaman çizelgesi: [[an(0..1), değer], ...]
+ const kt=k=>{const a=k.slice();if(a[0][0]>0)a.unshift([0,a[0][1]]);if(a[a.length-1][0]<1)a.push([1,a[a.length-1][1]]);return`values="${a.map(x=>x[1]).join(';')}" keyTimes="${a.map(x=>f(x[0])).join(';')}"`};
+ const mv=(c,k,d)=>`<g>${c}<animateTransform attributeName="transform" type="translate" ${kt(k)} dur="${d}s" repeatCount="indefinite"/></g>`;
+ const rot=(c,k,d)=>`<g>${c}<animateTransform attributeName="transform" type="rotate" ${kt(k)} dur="${d}s" repeatCount="indefinite"/></g>`;
+ const op=(c,k,d)=>`<g opacity="${k[0][1]}">${c}<animate attributeName="opacity" ${kt(k)} dur="${d}s" repeatCount="indefinite"/></g>`;
+ const at=(n,k,d)=>`<animate attributeName="${n}" ${kt(k)} dur="${d}s" repeatCount="indefinite"/>`;
+ const sh=(c,a,b,d)=>op(c,[[0,0],[a,0],[a+.02,1],[b,1],[Math.min(1,b+.02),0]],d); // a-b arası görünür
+ const tx=(x,y,s,z=16,c='#17324d')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="900" fill="${c}">${s}</text>`;
+ const col={P:['#3a8bff','#134a9e','#fff'],C:['#ffa64f','#c75f0c','#3a1a00'],K:['#26333c','#000','#fff'],G:['#8ee36b','#4c9c2f','#113c06']};
+ const D=(x,y,v,c='P',s=34)=>`<g transform="translate(${x-s/2} ${y-s/2})"><rect y="3" width="${s}" height="${s}" rx="9" fill="${col[c][1]}"/><rect width="${s}" height="${s}" rx="9" fill="${col[c][0]}"/>${tx(s/2,s*.72,v,s*.64,col[c][2])}</g>`;
+ const S=(x,y,l,c='P',s=38)=>`<g transform="translate(${x-s/2} ${y-s/2})">${c==='B'?`<rect width="${s}" height="${s}" rx="11" fill="#1f6fe5"/><path d="M${s*.6} 0H${s-11}a11 11 0 0 1 11 11V${s-11}a11 11 0 0 1-11 11H${s*.4}z" fill="#ff8c2b"/>`:`<rect width="${s}" height="${s}" rx="11" fill="${c==='P'?'#cfe3ff':'#ffdcb8'}" stroke="${c==='P'?'#1f6fe5':'#ff8c2b'}" stroke-width="3"/>`}${l?tx(s/2,s*.64,l,s*.38,c==='B'?'#fff':'#17324d'):''}</g>`;
+ const pl=(x,y,s=.6,a='#fff',b='#ff5a4d')=>`<g transform="translate(${x-52*s} ${y-30*s}) scale(${s})">${plane(a,b)}</g>`;
+ const foe=(x,y)=>pl(x,y,.36,'#8aa0b0','#5d7385');
+ const cells=(n,x0,y,w=44)=>Array.from({length:n},(_,i)=>`<rect x="${x0+i*w+2}" y="${y-22}" width="${w-4}" height="44" rx="10" fill="#fff"/>${tx(x0+i*w+11,y-9,i+1,10,'#4d6a80')}`).join('');
+ const lampA=(x,y,a,d)=>`<rect x="${x-15}" y="${y}" width="30" height="7" rx="3.500" fill="#b9c3c9">${at('fill',[[0,'#b9c3c9'],[a,'#b9c3c9'],[a+.03,'#2fdc78']],d)}</rect>`;
+ const boom=(x,y)=>`<path transform="translate(${x} ${y})" d="M0-26 7-9 25-12 13 2 24 17 5 12-3 27-8 10-26 13-13 0-24-14-7-10z" fill="#ffc928" stroke="#ff5a4d" stroke-width="4"/>`;
+ const cup=(x,y)=>`<g transform="translate(${x-13} ${y-13})"><path d="M2 6h19v11a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7z" fill="#fff" stroke="#17324d" stroke-width="2.500"/><path d="M21 9h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#17324d" stroke-width="2.500"/><path d="M4 9h15v4H4z" fill="#7a4a22"/></g>`;
+ const hor=(x,y,k,d,marks)=>`<g transform="translate(${x} ${y})"><circle r="46" fill="#17324d"/>${rot('<path d="M-30 0a30 30 0 0 1 60 0z" fill="#5cc8ff"/><path d="M-30 0a30 30 0 0 0 60 0z" fill="#3aa552"/><path d="M-6-22H6l-6-9z" fill="#ffc928"/>',k,d)}${[-3,-2,-1,0,1,2,3].map(i=>{const m=marks?marks[i+3]:Math.abs(i)===3?'x':'o';return`<g transform="rotate(${i*27})">${m==='x'?'<path d="M-4-42l8 8m0-8-8 8" stroke="#ff5a4d" stroke-width="3.500"/>':`<path d="M-4-43h8l-4 7z" fill="${marks?'#3ee07f':'#fff'}"/>`}</g>`}).join('')}<g fill="#ff5a4d"><path d="M-22 0l18-3v6zM22 0 4-3v6z"/><circle r="5"/></g></g>`;
+ const bar=(x,y,w,k,d)=>`<rect x="${x}" y="${y}" width="${w}" height="20" rx="10" fill="#d9cfb8"/><rect x="${x}" y="${y}" height="20" rx="10" width="${k[0][1]*w/20}" fill="#1fae5c">${at('width',k.map(q=>[q[0],q[1]*w/20]),d)}</rect>`;
+ const tape=(x,y,w)=>[2,3,4,5,6,7,8,9,10,11,12].map((n,i)=>`<rect x="${x+i*w}" y="${y}" width="${w}" height="22" fill="${n<5?'#c9d6de':n<9?'#5fd584':'#ffc928'}"/>${tx(x+i*w+w/2,y+16,n,12)}`).join('');
+ const W=(c)=>`<svg class="anim" viewBox="0 0 320 130" role="img" aria-hidden="true"><rect width="320" height="130" rx="18" fill="#bdeaff"/>${c}</svg>`;
+ const ok=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#1fae5c"/><path d="M${x-6} ${y}l4 5 8-9" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/>`;
+ return[
+ // 0 amaç
+ ()=>W(`<rect y="104" width="320" height="26" fill="#58c56b"/><rect x="150" y="104" width="160" height="12" fill="#4b5a66"/><path d="M160 110h140" stroke="#fff" stroke-width="2.500" stroke-dasharray="12 9"/>${mv(rot(pl(0,0,.75),[[0,'8'],[.5,'8'],[.62,'0']],6),[[0,'-40 20'],[.55,'190 84'],[.8,'250 84'],[1,'250 84']],6)}${sh(ok(30,34),.6,.97,6)}${sh(ok(62,34),.68,.97,6)}${sh(ok(94,34),.76,.97,6)}${sh(ok(126,34),.84,.97,6)}`),
+ // 1 tur
+ ()=>W([0,1,2,3].map(i=>S(40+i*36,34,'','P',32)+S(180+i*36,34,'','C',32)).join('')+[0,1,2,3].map(i=>mv(D(0,0,[4,2,6,1][i],'P',28),[[0,`${40+i*36} 104`],[.08+i*.2,`${40+i*36} 104`],[.15+i*.2,`${40+i*36} 34`],[.96,`${40+i*36} 34`],[1,`${40+i*36} 104`]],8)+mv(D(0,0,[3,5,1,2][i],'C',28),[[0,`${180+i*36} 104`],[.18+i*.2,`${180+i*36} 104`],[.25+i*.2,`${180+i*36} 34`],[.96,`${180+i*36} 34`],[1,`${180+i*36} 104`]],8)).join('')),
+ // 2 dümen
+ ()=>W(S(60,60,'','P',42)+S(260,60,'','C',42)+mv(D(0,0,5,'P'),[[0,'60 150'],[.1,'60 60'],[.95,'60 60'],[1,'60 150']],6)+mv(D(0,0,3,'C'),[[0,'260 150'],[.2,'260 150'],[.3,'260 60'],[.95,'260 60'],[1,'260 150']],6)+hor(160,62,[[0,'0'],[.42,'0'],[.55,'-54'],[.93,'-54'],[1,'0']],6)+sh(tx(160,126,'5 − 3 = 2 ⬅',15),.42,.95,6)),
+ // 3 motorlar
+ ()=>W(tape(39,12,22)+cells(4,72,66)+`<g transform="translate(0 0)">${mv(pl(0,0,.4),[[0,'94 70'],[.3,'94 70'],[.38,'138 70'],[.75,'138 70'],[.85,'226 70'],[.97,'226 70'],[1,'94 70']],8)}</g>`+sh(D(120,110,3,'P',28)+tx(145,116,'+',18)+D(170,110,4,'C',28)+tx(208,117,'= 7',18),.04,.46,8)+sh(D(120,110,6,'P',28)+tx(145,116,'+',18)+D(170,110,5,'C',28)+tx(212,117,'= 11',18),.5,.96,8)+sh('<rect x="149" y="10" width="22" height="26" rx="5" fill="none" stroke="#17324d" stroke-width="4"/>',.16,.46,8)+sh('<rect x="237" y="10" width="22" height="26" rx="5" fill="none" stroke="#17324d" stroke-width="4"/>',.62,.96,8)),
+ // 4 telsiz
+ ()=>W(cells(5,50,42)+pl(74,48,.36)+mv(foe(0,0),[[0,'162 48'],[.6,'162 48'],[.8,'250 -40'],[.98,'250 -40'],[1,'162 48']],6)+S(160,104,'','P',40)+mv(D(0,0,3,'P'),[[0,'40 104'],[.08,'40 104'],[.2,'160 104'],[.96,'160 104'],[1,'40 104']],6)+[0,1,2].map(i=>sh(`<rect x="${51+i*44}" y="19" width="42" height="46" rx="11" fill="none" stroke="#ffc928" stroke-width="5"/>`,.26+i*.1,i===2?.62:.34+i*.1,6)).join('')),
+ // 5 iniş takımı + flap
+ ()=>W([['1/2','P'],['3/4','P'],['5/6','P']].map((a,i)=>S(36+i*44,36,a[0],a[1])).join('')+[['1/2'],['2/3'],['4/5'],['5/6']].map((a,i)=>S(178+i*39,36,a[0],'C',34)).join('')+lampA(80,60,.2,7)+lampA(36,60,2,7).replace('#2fdc78','#b9c3c9')+lampA(124,60,.62,7)+lampA(178,60,.42,7)+lampA(217,60,.8,7)+mv(D(0,0,3,'P',32),[[0,'80 150'],[.08,'80 150'],[.18,'80 36'],[.96,'80 36'],[1,'80 150']],7)+mv(D(0,0,1,'C',32),[[0,'178 150'],[.3,'178 150'],[.4,'178 36'],[.96,'178 36'],[1,'178 150']],7)+mv(D(0,0,6,'P',32),[[0,'124 150'],[.5,'124 150'],[.6,'124 36'],[.96,'124 36'],[1,'124 150']],7)+mv(D(0,0,2,'C',32),[[0,'217 150'],[.68,'217 150'],[.78,'217 36'],[.96,'217 36'],[1,'217 150']],7)+tape(39,88,22)+mv('<path d="M-6 82h12v8l-6 7-6-7z" fill="#1f6fe5" stroke="#fff" stroke-width="2"/>',[[0,'105 0'],[.2,'105 0'],[.26,'127 0'],[.62,'127 0'],[.68,'149 0'],[.97,'149 0'],[1,'105 0']],7)+mv('<path d="M-6 82h12v8l-6 7-6-7z" fill="#ff7a12" stroke="#fff" stroke-width="2"/>',[[0,'193 0'],[.42,'193 0'],[.48,'215 0'],[.8,'215 0'],[.86,'237 0'],[.97,'237 0'],[1,'193 0']],7)),
+ // 6 fren
+ ()=>W([2,4,6].map((n,i)=>S(62+i*98,42,n)+mv(D(0,0,n,'P'),[[0,`${62+i*98} 150`],[.06+i*.26,`${62+i*98} 150`],[.16+i*.26,`${62+i*98} 42`],[.96,`${62+i*98} 42`],[1,`${62+i*98} 150`]],6)+lampA(62+i*98,68,.18+i*.26,6)+(i<2?tx(111+i*98,48,'➜',18):'')).join('')+[['2',.18,.42],['4',.44,.68],['6',.7,.95]].map(a=>sh(tx(160,112,'🛑 ≤ '+a[0],24),a[1],a[2],6)).join('')),
+ // 7 kahve
+ ()=>W(S(60,46,'','B',42)+mv(D(0,0,6,'P'),[[0,'60 150'],[.1,'60 46'],[.95,'60 46'],[1,'60 150']],7)+op(mv(cup(0,0),[[0,'60 46'],[.16,'60 46'],[.3,'160 46'],[.55,'160 46'],[.65,'245 60'],[1,'245 60']],7),[[0,0],[.16,0],[.18,1],[.63,1],[.67,0]],7)+op(D(260,78,5,'P',48),[[0,1],[.66,1],[.68,0],[.97,0],[1,1]],7)+op(D(260,78,4,'P',48),[[0,0],[.66,0],[.68,1],[.97,1],[1,0]],7)+sh(tx(260,34,'−1',24,'#e03b3b'),.62,.95,7)),
+ // 8 yeniden atma
+ ()=>W([[60,1,5],[126,2,4],[194,1,3],[260,6,2]].map((a,i)=>`<g transform="translate(${a[0]} 74)">${rot(op(D(0,0,a[1],i<2?'P':'C',44),[[0,1],[.42,1],[.44,0],[.98,0],[1,1]],5)+op(D(0,0,a[2],i<2?'P':'C',44),[[0,0],[.42,0],[.44,1],[.98,1],[1,0]],5),[[0,'0'],[.28,'0'],[.58,'720'],[1,'720']],5)}</g>`).join('')+sh(tx(160,34,'↻',30),.15,.6,5)),
+ // 9 siyah zar
+ ()=>W(cells(5,50,42)+pl(74,48,.36)+`<g transform="translate(160 104)">${rot(D(0,0,4,'K',36),[[0,'0'],[.3,'720'],[1,'720']],6)}</g>`+[0,1,2,3].map(i=>sh(`<rect x="${51+i*44}" y="19" width="42" height="46" rx="11" fill="none" stroke="#17324d" stroke-width="4"/>`,.34+i*.07,i===3?.95:.4+i*.07,6)).join('')+op(mv(foe(0,0),[[0,'206 -30'],[.6,'206 -30'],[.72,'206 48'],[1,'206 48']],6),[[0,1],[.97,1],[1,0]],6)),
+ // 10 viraj
+ ()=>W(hor(74,66,[[0,'0'],[.15,'0'],[.3,'-54'],[.7,'-54'],[.78,'27'],[.97,'27'],[1,'0']],8,'xooxxxx')+cells(3,150,60,50)+mv(pl(0,0,.42),[[0,'176 66'],[.34,'176 66'],[.46,'226 66'],[.66,'226 66'],[.68,'176 66'],[.84,'176 66'],[.88,'196 66'],[1,'196 66']],8)+sh(ok(226,108),.42,.66,8)+sh(boom(206,62),.87,.98,8)),
+ // 11 yakıt
+ ()=>W(S(46,40,'','B',42)+mv(D(0,0,3,'P'),[[0,'46 150'],[.12,'46 40'],[.44,'46 40'],[.5,'46 150'],[1,'46 150']],8)+bar(84,30,200,[[0,20],[.16,20],[.24,17],[.68,17],[.8,11],[.97,11],[1,20]],8)+sh(tx(184,86,'⛽ −3',24,'#e03b3b'),.16,.46,8)+sh(tx(46,46,'✕',22,'#fff')+tx(184,86,'⛽ −6',24,'#e03b3b'),.62,.96,8)),
+ // 12 sızıntı
+ ()=>W(D(48,44,6,'C',38)+tx(80,51,'−',24)+D(112,44,3,'P',38)+tx(150,51,'+ 1',22)+sh(tx(206,51,'= 4',26,'#e03b3b'),.25,.96,5)+bar(40,84,240,[[0,20],[.35,20],[.5,16],[.97,16],[1,20]],5)+mv('<path d="M0-9C8 2 7 9 0 9S-8 2 0-9z" fill="#1f6fe5"/>',[[0,'286 104'],[.5,'286 140'],[1,'286 104']],1.6)),
+ // 13 stajyer
+ ()=>W(S(34,86,'','P',40)+[2,6,4,3,5,1].map((n,i)=>i?D(84+i*42,86,n,'G',34):'').join('')+mv(D(0,0,5,'P'),[[0,'34 160'],[.1,'34 160'],[.2,'34 86'],[.96,'34 86'],[1,'34 160']],6)+`<g transform="translate(250 30)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#cfe3ff" stroke="#1f6fe5" stroke-width="3"/>${tx(0,8,'📻',19)}</g>`+mv(D(0,0,2,'G',34),[[0,'84 86'],[.32,'84 86'],[.55,'250 30'],[.96,'250 30'],[1,'84 86']],6)),
+ // 14 rüzgâr
+ ()=>W(`<g transform="translate(76 65)"><circle r="54" fill="#17324d"/>${WIND.map((v,i)=>{const a=i*18*Math.PI/180;return tx((44*Math.sin(a)).toFixed(1),(4-44*Math.cos(a)).toFixed(1),v>0?'+'+v:v,10,v>0?'#ffc928':v<0?'#3ee07f':'#fff')}).join('')}${rot('<path d="M0-32l7 22 16 10v5l-16-5-3 14 6 6h-20l6-6-3-14-16 5v-5l16-10z" fill="#fff"/>',[[0,'0'],[.3,'0'],[.4,'36'],[.6,'36'],[.72,'90'],[.97,'90'],[1,'0']],8)}</g>`+D(168,44,3,'P',30)+tx(192,50,'+',18)+D(216,44,3,'C',30)+[['+3','= 9',0,.34],['+2','= 8',.4,.64],['0','= 6',.72,.97]].map(a=>sh(tx(258,50,a[0],19,'#c75f0c')+tx(210,100,a[1],28),a[2],a[3],8)).join('')),
+ // 15 buz freni
+ ()=>W([2,3,4,5].map((n,i)=>S(52+i*72,32,n,'P',38)+S(52+i*72,98,n,'B',38)).join('')+[0,1].map(i=>mv(D(0,0,i+2,'P'),[[0,`${52+i*72} -40`],[.05+i*.42,`${52+i*72} -40`],[.13+i*.42,`${52+i*72} 32`],[.96,`${52+i*72} 32`],[1,`${52+i*72} -40`]],8)+mv(D(0,0,i+2,'C'),[[0,`${52+i*72} 170`],[.18+i*.42,`${52+i*72} 170`],[.27+i*.42,`${52+i*72} 98`],[.96,`${52+i*72} 98`],[1,`${52+i*72} 170`]],8)+lampA(52+i*72,61,.29+i*.42,8)).join('')+tx(196,70,'❄️',16)+tx(268,70,'❄️',16)),
+ // 16 gerçek zaman
+ ()=>W(`<circle cx="90" cy="68" r="44" fill="#fff" stroke="#17324d" stroke-width="6"/><rect x="82" y="8" width="16" height="12" rx="3" fill="#17324d"/><circle cx="90" cy="68" r="22" fill="none" stroke="#ff5a4d" stroke-width="40" stroke-dasharray="138.200" transform="rotate(-90 90 68)" opacity=".85">${at('stroke-dashoffset',[[0,0],[.9,138.2],[1,138.2]],8)}</circle>`+[60,45,30,15,0].map((n,i)=>sh(tx(220,82,n+'″',44,n<20?'#e03b3b':'#17324d'),i*.2,i*.2+.18,8)).join('')),
+ ]})();
+const anim=i=>AN[i]?AN[i]():'';
 render();
 window.addEventListener('load',()=>{if(open_)CL.init()});
 </script>
